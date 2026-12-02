@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>MonteCarloAbsorption v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>MonteCarloAbsorption v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1219,6 +1219,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1590,7 +1591,7 @@ where <span class="math notranslate nohighlight">\(\rho\)</span> is the mass den
 </li>
 </ul>
 </li>
-<li><p>average the accumulated attentuation factors over <cite>NEvents</cite> and assign this as the correction factor for
+<li><p>average the accumulated attenuation factors over <cite>NEvents</cite> and assign this as the correction factor for
 this <span class="math notranslate nohighlight">\(\lambda_{step}\)</span>. Calculate the error as the standard deviation of the accumulated attenuation factors divided by <span class="math notranslate nohighlight">\(\sqrt{NEvents}\)</span></p></li>
 <li><p>finally, if <cite>ResimulateTracksForDifferentWavelengths</cite> = True, interpolate through the unsimulated wavelength points using the selected method</p></li>
 </ol>
@@ -1657,6 +1658,10 @@ will produce a smoother result by using a 3rd-order polynomial to approximate th
 <p class="admonition-title">Note</p>
 <p>If a gauge volume is set, any definition of <code class="docutils literal notranslate"><span class="pre">SimulateScatteringPointIn</span></code> will be overridden to <code class="docutils literal notranslate"><span class="pre">SampleOnly</span></code>.</p>
 </div>
+</section>
+<section id="sample-orientation">
+<h3>Sample Orientation<a class="headerlink" href="#sample-orientation" title="Link to this heading">#</a></h3>
+<p>The sample shape is used where the run’s goniometer, for example from <a class="reference internal" href="SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>, puts it. A shape that already carries that rotation, for example one copied by <a class="reference internal" href="CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a>, is not turned again. A sample in a container or sample environment is used as defined, with a warning, because the environment is not currently rotated by the goniometer.</p>
 </section>
 </section>
 <section id="usage">
@@ -1775,8 +1780,8 @@ b) equation (10) has been modified for the -2 &lt; D &lt; 2 case so that the lea
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Algorithms/inc/MantidAlgorithms/MonteCarloAbsorption.h">MonteCarloAbsorption.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Algorithms/src/MonteCarloAbsorption.cpp">MonteCarloAbsorption.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/inc/MantidAlgorithms/MonteCarloAbsorption.h">MonteCarloAbsorption.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/src/MonteCarloAbsorption.cpp">MonteCarloAbsorption.cpp</a></p>
 </section>
 </section>
 
@@ -1842,6 +1847,7 @@ b) equation (10) has been modified for the -2 &lt; D &lt; 2 case so that the lea
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interaction-region">Interaction Region</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-orientation">Sample Orientation</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage</a></li>

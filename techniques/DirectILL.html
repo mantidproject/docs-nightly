@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Data reduction for ILL’s direct geometry instruments &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Data reduction for ILL’s direct geometry instruments &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -713,7 +713,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </section>
 <section id="workspace-compatibility">
 <h2>Workspace compatibility<a class="headerlink" href="#workspace-compatibility" title="Link to this heading">#</a></h2>
-<p>Mantid can be picky with binning when doing arithmetics between workspaces. This is an issue for the time-of-flight instruments at ILL as the time axis needs to be corrected to correspond to a physical flight distance. Even thought data is recorded with the same nominal wavelength, the actual value written in the NeXus files may differ between runs. Incident energy calibration further complicates matters. As the correction to the time-of-flight axis depends on the wavelength, two datasets loaded into Mantid with <a class="reference internal" href="../algorithms/DirectILLCollectData-v1.html#algm-directillcollectdata"><span class="std std-ref">DirectILLCollectData v1</span></a> may have slightly different time-of-flight axis. This prevents arithmetics between the workspaces. The situation is most often encountered between a sample and the corresponding empty container.</p>
+<p>Mantid can be picky with binning when doing arithmetic between workspaces. This is an issue for the time-of-flight instruments at ILL as the time axis needs to be corrected to correspond to a physical flight distance. Even thought data is recorded with the same nominal wavelength, the actual value written in the NeXus files may differ between runs. Incident energy calibration further complicates matters. As the correction to the time-of-flight axis depends on the wavelength, two datasets loaded into Mantid with <a class="reference internal" href="../algorithms/DirectILLCollectData-v1.html#algm-directillcollectdata"><span class="std std-ref">DirectILLCollectData v1</span></a> may have slightly different time-of-flight axis. This prevents arithmetic between the workspaces. The situation is most often encountered between a sample and the corresponding empty container.</p>
 <p>To alleviate the situation, the output workspaces of <a class="reference internal" href="../algorithms/DirectILLCollectData-v1.html#algm-directillcollectdata"><span class="std std-ref">DirectILLCollectData v1</span></a> can be forced to use the same wavelength. The following Python script shows how to propagate the calibrated incident energy from the first loaded workspace into the rest:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sample</span>
 <span class="n">DirectILLCollectData</span><span class="p">(</span>
@@ -754,7 +754,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </li>
 <li><p>Calculate and apply absorption corrections for the container.</p></li>
 <li><p>Calculate the absorption corrections for the sample.</p></li>
-<li><p>Apply the absoprtion corrections and subtract the container.</p></li>
+<li><p>Apply the absorption corrections and subtract the container.</p></li>
 <li><p>Reduce the data applying vanadium calibration coefficients and diagnostics mask.</p></li>
 </ol>
 <p>A corresponding Python script follows.</p>
@@ -835,7 +835,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 For the correction to be taken into account, the <cite>EmptyContainerWorkspace</cite> needs to be pointed to the empty container workspace.</p>
 <section id="interpolation-of-container-data-to-different-temperatures">
 <h3>Interpolation of container data to different temperatures<a class="headerlink" href="#interpolation-of-container-data-to-different-temperatures" title="Link to this heading">#</a></h3>
-<p>Sometimes the empty container is not measured at all the experiment’s temperature points. One can use Mantid’s workspace arithmetics to perform simple linear interpolation in temperature:</p>
+<p>Sometimes the empty container is not measured at all the experiment’s temperature points. One can use Mantid’s workspace arithmetic to perform simple linear interpolation in temperature:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="n">DirectILLCollectData</span><span class="p">(</span>
     <span class="n">Run</span><span class="o">=</span><span class="s1">'ILL/IN4/087283-087290.nxs'</span><span class="p">,</span>

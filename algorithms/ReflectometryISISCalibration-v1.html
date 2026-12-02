@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ReflectometryISISCalibration v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>ReflectometryISISCalibration v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms/ReflectometryISISCalibration-v1';</script>
@@ -1217,6 +1217,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1492,7 +1493,13 @@
 <td><p><em>Optional</em></p></td>
 <td><p>For the POLREF workflow, the nominal spectrum number of the specular pixel (prior to correction).</p></td>
 </tr>
-<tr class="row-odd"><td><p>OutputWorkspace</p></td>
+<tr class="row-odd"><td><p>PreserveInputWorkspace</p></td>
+<td><p>Input</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>Clone the input before applying calibration; disable for an owned working copy.</p></td>
+</tr>
+<tr class="row-even"><td><p>OutputWorkspace</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/Workspace.html#mantid.api.Workspace" title="mantid.api.Workspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Workspace</span></code></a></p></td>
 <td><p><em>Mandatory</em></p></td>
@@ -1504,7 +1511,7 @@
 </section>
 <section id="reflectometryisiscalibration">
 <h2>ReflectometryISISCalibration<a class="headerlink" href="#reflectometryisiscalibration" title="Link to this heading">#</a></h2>
-<p>This algorithm adjusts the positions of individual detector pixels in a workspace based on the calibration values provided in the calibration file. The algorithm takes a copy of the input workspace before applying the position changes, so the original workspace remains unchanged.</p>
+<p>This algorithm adjusts the positions of individual detector pixels in a workspace based on the calibration values provided in the calibration file. By default, the algorithm copies the input before applying the position changes. Setting <code class="docutils literal notranslate"><span class="pre">PreserveInputWorkspace=False</span></code> applies the changes directly to the input instead.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">.dat</span></code> calibration file must be provided via the <code class="docutils literal notranslate"><span class="pre">CalibrationFile</span></code> property. Lines beginning with <code class="docutils literal notranslate"><span class="pre">#</span></code> are ignored.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">InstrumentWorkflow</span></code> property controls the meaning of the calibration values:</p>
 <ul class="simple">
@@ -1592,7 +1599,7 @@ Detector ID 3 two theta: 2.847673279376101
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/ReflectometryISISCalibration.py">ReflectometryISISCalibration.py</a></p>
+<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/ReflectometryISISCalibration.py">ReflectometryISISCalibration.py</a></p>
 </section>
 </section>
 

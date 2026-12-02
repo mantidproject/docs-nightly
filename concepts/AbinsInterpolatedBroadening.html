@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Abins: Fast approximate broadening with “interpolate” &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Abins: Fast approximate broadening with “interpolate” &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -353,6 +353,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -481,7 +482,7 @@ and the resulting functions are visually quite convincing</p>
 <figure class="align-default">
 <img alt="../_images/AbinsInterpolatedBroadening-4.png" class="plot-directive" src="../_images/AbinsInterpolatedBroadening-4.png" />
 </figure>
-<p>For TOSCA <span class="math notranslate nohighlight">\(\sigma = a f^2 + b f + c\)</span> where <span class="math notranslate nohighlight">\(a, b, c$ = $10^{-7}, 0.005, 2.5\)</span>. For an energy range of 32 cm<sup>-1</sup> to 4100 cm<sup>-1</sup> sigma ranges from 2.66 to 24.68, which could covered by 5 Gaussians separated by width factor 2 or 9 Gaussians seperated by width factor <span class="math notranslate nohighlight">\(\sqrt{2}\)</span>.
+<p>For TOSCA <span class="math notranslate nohighlight">\(\sigma = a f^2 + b f + c\)</span> where <span class="math notranslate nohighlight">\(a, b, c$ = $10^{-7}, 0.005, 2.5\)</span>. For an energy range of 32 cm<sup>-1</sup> to 4100 cm<sup>-1</sup> sigma ranges from 2.66 to 24.68, which could covered by 5 Gaussians separated by width factor 2 or 9 Gaussians separated by width factor <span class="math notranslate nohighlight">\(\sqrt{2}\)</span>.
 This could present a significant cost saving compared to full evaluation of ~4000 convolution kernels (one per convolution bin).</p>
 <p>We can build on this by performing convolution of the full spectrum with each of the sampled kernels, and then interpolate <em>between the spectra</em> using the predetermined mixing weights. The convolution is performed efficiently using FFTs, and relatively little memory is required to hold this limited number of spectra and interpolate between them.</p>
 <p>(<a class="reference download internal" download="" href="../_downloads/afd185d452c4ad03450eb377a7f4614c/AbinsInterpolatedBroadening-5.py"><code class="xref download docutils literal notranslate"><span class="pre">Source</span> <span class="pre">code</span></code></a>, <a class="reference download internal" download="" href="../_downloads/eb8379037a6b3fb03e83337ab29e4397/AbinsInterpolatedBroadening-5.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/84bbc9824b574dbb388e5e91935270a7/AbinsInterpolatedBroadening-5.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/56bc8d5a6308323ab8623061e1fe6faf/AbinsInterpolatedBroadening-5.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>

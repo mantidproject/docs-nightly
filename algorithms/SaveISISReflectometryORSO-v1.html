@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>SaveISISReflectometryORSO v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>SaveISISReflectometryORSO v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1219,6 +1219,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1508,35 +1509,35 @@
 <td><p>__manual_metadata_not_set__</p></td>
 <td><p>Calibration file used.</p></td>
 </tr>
-<tr class="row-even"><td><p>WriteResolution</p></td>
+<tr class="row-even"><td><p>PolarizationEfficienciesFile</p></td>
+<td><p>Input</p></td>
+<td><p>string</p></td>
+<td><p>__manual_metadata_not_set__</p></td>
+<td><p>Polarization efficiencies file used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>WriteResolution</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>True</p></td>
 <td><p>Whether to compute resolution values and write them as the fourth data column.</p></td>
 </tr>
-<tr class="row-odd"><td><p>IncludeAdditionalColumns</p></td>
+<tr class="row-even"><td><p>IncludeAdditionalColumns</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
 <td><p>Whether to include the four additional columns lambda, dlambda, theta and dtheta for unstitched datasets.</p></td>
 </tr>
-<tr class="row-even"><td><p>Filename</p></td>
+<tr class="row-odd"><td><p>Filename</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p><em>Mandatory</em></p></td>
 <td><p>File path to save the ORSO file to. Must end with a supported ORSO file extension. Use .ort to save into the ASCII format or .orb to save into the Nexus format. Allowed extensions: [‘.ort’, ‘.orb’]</p></td>
 </tr>
-<tr class="row-odd"><td><p>ModelDescription</p></td>
-<td><p>Input</p></td>
-<td><p>string</p></td>
-<td></td>
-<td><p>The model description of the sample.</p></td>
-</tr>
 <tr class="row-even"><td><p>ValidateModel</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
-<td><p>Whether or not to validate the model provided to <cite>ModelDescription</cite>.</p></td>
+<td><p>Whether or not to validate the model descriptions provided in <cite>DatasetSpecificMetadata</cite>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1603,6 +1604,16 @@ list of the metadata and their relevant properties is included below.</p></td>
 </tbody>
 </table>
 </div>
+</section>
+<section id="model-description">
+<h2>Model description<a class="headerlink" href="#model-description" title="Link to this heading">#</a></h2>
+<p>A model description of the sample, for example <code class="docutils literal notranslate"><span class="pre">air</span> <span class="pre">|</span> <span class="pre">Ni</span> <span class="pre">100</span> <span class="pre">|</span> <span class="pre">SiO2</span> <span class="pre">0.5</span> <span class="pre">|</span> <span class="pre">Si</span></code>, can be included in the header of each dataset.
+To include a model, add a <code class="docutils literal notranslate"><span class="pre">&quot;model&quot;</span></code> entry for the workspace to the <code class="docutils literal notranslate"><span class="pre">DatasetSpecificMetadata</span></code> JSON string (see <a class="reference internal" href="#orso-dataset-specific-metadata"><span class="std std-ref">Dataset-Specific Metadata</span></a> below).
+All the datasets created from a workspace group use the model given for that group.
+A workspace without a <code class="docutils literal notranslate"><span class="pre">&quot;model&quot;</span></code> entry is saved without a model.
+If <code class="docutils literal notranslate"><span class="pre">ValidateModel</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> then the syntax of each model is checked using the orsopy library.
+The model is not stored in the workspace history, so it is only used with the <code class="docutils literal notranslate"><span class="pre">HistoryWherePossible</span></code> and <code class="docutils literal notranslate"><span class="pre">Manual</span></code> metadata sources.
+It is ignored with the <code class="docutils literal notranslate"><span class="pre">History</span></code> metadata source.</p>
 </section>
 <section id="data-values">
 <h2>Data values<a class="headerlink" href="#data-values" title="Link to this heading">#</a></h2>
@@ -1743,9 +1754,9 @@ An explicitly set blank value can be used to clear a value found in the history.
 </section>
 </section>
 <section id="dataset-specific-metadata">
-<h2>Dataset-Specific Metadata<a class="headerlink" href="#dataset-specific-metadata" title="Link to this heading">#</a></h2>
+<span id="orso-dataset-specific-metadata"></span><h2>Dataset-Specific Metadata<a class="headerlink" href="#dataset-specific-metadata" title="Link to this heading">#</a></h2>
 <p>Some metadata is specific to each dataset in the output file. There are one of these datasets per workspace given in the <code class="docutils literal notranslate"><span class="pre">WorkspaceList</span></code>. A <code class="docutils literal notranslate"><span class="pre">WorkspaceGroup</span></code>
-has a dataset in the output file for each of its child workspaces. In <code class="docutils literal notranslate"><span class="pre">History</span></code> mode, these are aquired from the workspace history and the sample logs if
+has a dataset in the output file for each of its child workspaces. In <code class="docutils literal notranslate"><span class="pre">History</span></code> mode, these are acquired from the workspace history and the sample logs if
 available. In <code class="docutils literal notranslate"><span class="pre">Manual</span></code> mode, these metadata can be provided via a JSON string to the <code class="docutils literal notranslate"><span class="pre">DatasetSpecificMetadata</span></code> property.</p>
 <section id="metadata-fields">
 <h3>Metadata Fields<a class="headerlink" href="#metadata-fields" title="Link to this heading">#</a></h3>
@@ -1817,6 +1828,12 @@ with <code class="docutils literal notranslate"><span class="pre">IncludeAdditio
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;ReflectometryI...&quot;&quot;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">call</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;model&quot;</span></code></p></td>
+<td><p>The model description of the sample, for example <code class="docutils literal notranslate"><span class="pre">air</span> <span class="pre">|</span> <span class="pre">Ni</span> <span class="pre">100</span> <span class="pre">|</span> <span class="pre">SiO2</span> <span class="pre">0.5</span> <span class="pre">|</span> <span class="pre">Si</span></code>. Not used in
+<code class="docutils literal notranslate"><span class="pre">History</span></code> mode. See the model description section above.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;air</span> <span class="pre">|</span> <span class="pre">Si&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sample.model</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1835,6 +1852,7 @@ with <code class="docutils literal notranslate"><span class="pre">IncludeAdditio
 <span class="w">        </span><span class="nt">"angle"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"model"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"air | Ni 100 | SiO2 0.5 | Si"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"reduction-call"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ReflectometryISISLoadAndProcess(InputRunL..."</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"IvsQ_47041_47042"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -1881,6 +1899,7 @@ with <code class="docutils literal notranslate"><span class="pre">IncludeAdditio
         "angle" : &lt;RUN FILE ANGLE (float)&gt;
       }
     ],
+    "model" : "&lt;MODEL DESCRIPTION (string)&gt;",
     "reduction-call" : "&lt;REDUCTION SCRIPT (string)&gt;"
   }
 }
@@ -1912,6 +1931,7 @@ with <code class="docutils literal notranslate"><span class="pre">IncludeAdditio
         "angle" : &lt;RUN FILE ANGLE (float)&gt;
       }
     ],
+    "model" : "&lt;MODEL DESCRIPTION (string)&gt;",
     "reduction-call" : "&lt;REDUCTION SCRIPT (string)&gt;"
 }
 </pre></div>
@@ -1964,7 +1984,7 @@ with <code class="docutils literal notranslate"><span class="pre">IncludeAdditio
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/PythonInterface/plugins/algorithms/SaveISISReflectometryORSO.py">SaveISISReflectometryORSO.py</a></p>
+<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/PythonInterface/plugins/algorithms/SaveISISReflectometryORSO.py">SaveISISReflectometryORSO.py</a></p>
 </section>
 </section>
 
@@ -2020,6 +2040,7 @@ with <code class="docutils literal notranslate"><span class="pre">IncludeAdditio
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataset-names">Dataset names</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-sources">Metadata Sources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-description">Model description</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-values">Data values</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#header-metadata">Header Metadata</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-metadata-blank-values">Manual Metadata Blank Values</a></li>

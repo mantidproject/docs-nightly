@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>EstimateScatteringVolumeCentreOfMass v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>EstimateScatteringVolumeCentreOfMass v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms/EstimateScatteringVolumeCentreOfMass-v1';</script>
@@ -1217,6 +1217,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1480,12 +1481,16 @@
 illuminated region of sample.</p>
 <p>Under the hood this algorithm uses the same basic logic as <a class="reference internal" href="AbsorptionCorrection-v1.html#algm-absorptioncorrection"><span class="std std-ref">AbsorptionCorrection v1</span></a> to rasterize the sample shape
 (or any defined gauge volume). It then calculates the average position of all the raster elements which are inside both shapes.</p>
+<section id="sample-orientation">
+<h3>Sample Orientation<a class="headerlink" href="#sample-orientation" title="Link to this heading">#</a></h3>
+<p>The centre of mass is given in the lab frame. The sample shape is turned by the run’s goniometer, for example from <a class="reference internal" href="SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>, unless it already carries that rotation, for example from <a class="reference internal" href="CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a>. Unlike the absorption corrections, a sample in an environment is turned too, as the environment plays no part here. The gauge volume is in the lab frame.</p>
 <p><strong>Categories</strong>: <a class="reference external" href="categories/AlgorithmIndex.html">AlgorithmIndex</a> | <a class="reference external" href="categories/CorrectionFunctions/EstimateScatteringVolumeCentreOfMass.html">CorrectionFunctions\EstimateScatteringVolumeCentreOfMass</a></p>
+</section>
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Algorithms/inc/MantidAlgorithms/EstimateScatteringVolumeCentreOfMass.h">EstimateScatteringVolumeCentreOfMass.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Algorithms/src/EstimateScatteringVolumeCentreOfMass.cpp">EstimateScatteringVolumeCentreOfMass.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/inc/MantidAlgorithms/EstimateScatteringVolumeCentreOfMass.h">EstimateScatteringVolumeCentreOfMass.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/src/EstimateScatteringVolumeCentreOfMass.cpp">EstimateScatteringVolumeCentreOfMass.cpp</a></p>
 </section>
 </section>
 
@@ -1538,7 +1543,10 @@ illuminated region of sample.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-orientation">Sample Orientation</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#source">Source</a></li>
 </ul>
   </nav></div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Instrument Access via SpectrumInfo, DetectorInfo, ComponentInfo &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Instrument Access via SpectrumInfo, DetectorInfo, ComponentInfo &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/InstrumentAccessLayers';</script>
@@ -351,6 +351,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -499,18 +500,57 @@ so Python code reaches named parameters through the access layer rather than the
 </section>
 <section id="instrumentmetadata">
 <h4>InstrumentMetadata<a class="headerlink" href="#instrumentmetadata" title="Link to this heading">#</a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code> holds the information that describes the instrument as a whole rather than any one component:</p>
+<p><code class="docutils literal notranslate"><span class="pre">Geometry::InstrumentMetadata</span></code> holds the information that belongs to the instrument as a whole rather than to any one component,
+so it does not fit the index-based layers:</p>
 <ul class="simple">
 <li><p>the dates the instrument definition is valid from and to,</p></li>
 <li><p>the name of the instrument definition file and its XML text,</p></li>
 <li><p>the default view and view axis for the <a class="reference internal" href="../workbench/instrumentviewer.html#instrumentviewer"><span class="std std-ref">instrument viewer</span></a>, and</p></li>
 <li><p>for indirect geometry instruments, the separate physical instrument, if the definition has one.</p></li>
 </ul>
-<p>It is created when the instrument is loaded and is shared by workspaces that share the instrument.
-In C++ it is obtained from <code class="docutils literal notranslate"><span class="pre">ExperimentInfo::instrumentMetadata()</span></code>, e.g.
-<code class="docutils literal notranslate"><span class="pre">ws-&gt;instrumentMetadata().validFromDate()</span></code> replaces <code class="docutils literal notranslate"><span class="pre">ws-&gt;getInstrument()-&gt;getValidFromDate()</span></code>.
-In Python the values are available directly on the workspace or <code class="docutils literal notranslate"><span class="pre">ExperimentInfo</span></code>, see the table in <a class="reference internal" href="#what-to-use-instead">What to use instead</a>.</p>
-<p>The physical instrument is still a legacy <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> object.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ParameterMap::buildInstrumentMetadata</span></code> creates it from the legacy instrument when the instrument is set on a workspace,
+and <code class="docutils literal notranslate"><span class="pre">ExperimentInfo</span></code> shares ownership of it in the same way as the <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">DetectorInfo</span></code>.
+Copies of a workspace share the same <code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code> rather than rebuilding it.
+Use <code class="docutils literal notranslate"><span class="pre">ExperimentInfo::instrumentMetadata()</span></code> instead of the matching <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> methods:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Legacy <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> method</p></th>
+<th class="head"><p>Replacement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getValidFromDate()</span></code> / <code class="docutils literal notranslate"><span class="pre">getValidToDate()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">instrumentMetadata().validFromDate()</span></code> / <code class="docutils literal notranslate"><span class="pre">validToDate()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getFilename()</span></code> / <code class="docutils literal notranslate"><span class="pre">getXmlText()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">instrumentMetadata().filename()</span></code> / <code class="docutils literal notranslate"><span class="pre">xmlText()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getDefaultView()</span></code> / <code class="docutils literal notranslate"><span class="pre">getDefaultAxis()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">instrumentMetadata().defaultView()</span></code> / <code class="docutils literal notranslate"><span class="pre">defaultAxis()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getPhysicalInstrument()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">instrumentMetadata().hasPhysicalInstrument()</span></code>, then <code class="docutils literal notranslate"><span class="pre">physicalComponentInfo()</span></code> / <code class="docutils literal notranslate"><span class="pre">physicalDetectorInfo()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The physical instrument is held as its own <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">DetectorInfo</span></code>, built without the workspace’s parameters,
+because those are keyed by the components of the neutronic instrument.
+<code class="docutils literal notranslate"><span class="pre">physicalComponentInfo()</span></code> and <code class="docutils literal notranslate"><span class="pre">physicalDetectorInfo()</span></code> throw if the definition has no physical instrument,
+so check <code class="docutils literal notranslate"><span class="pre">hasPhysicalInstrument()</span></code> first.</p>
+<p><code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code> has setters for the values that can change after the instrument is loaded:
+<code class="docutils literal notranslate"><span class="pre">setFileName()</span></code>, <code class="docutils literal notranslate"><span class="pre">setXmlText()</span></code>, <code class="docutils literal notranslate"><span class="pre">setDefaultView()</span></code> and <code class="docutils literal notranslate"><span class="pre">setDefaultViewAxis()</span></code>.
+The validity dates and the physical instrument have no setters and are fixed when the <code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code> is created.
+<code class="docutils literal notranslate"><span class="pre">ExperimentInfo::instrumentMetadata()</span></code> gives read-only access, so the setters cannot be called on a workspace’s metadata.
+This matters because copies of a workspace share one <code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code>.</p>
+<p>Python does not expose the <code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code> object itself.
+Instead <code class="docutils literal notranslate"><span class="pre">ExperimentInfo</span></code>, and so every workspace, has <code class="docutils literal notranslate"><span class="pre">instrumentValidFromDate()</span></code>, <code class="docutils literal notranslate"><span class="pre">instrumentValidToDate()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">instrumentFilename()</span></code>, <code class="docutils literal notranslate"><span class="pre">instrumentXmlText()</span></code>, <code class="docutils literal notranslate"><span class="pre">instrumentDefaultView()</span></code> and <code class="docutils literal notranslate"><span class="pre">instrumentDefaultAxis()</span></code>;
+see the table in <a class="reference internal" href="#what-to-use-instead">What to use instead</a>.</p>
 </section>
 </section>
 </section>
@@ -549,7 +589,7 @@ In Python the values are available directly on the workspace or <code class="doc
 <li><p><code class="docutils literal notranslate"><span class="pre">sample()</span></code></p></li>
 </ul>
 <p><strong>Indexing</strong></p>
-<p>The <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> object is accessed by an index going from 0 to the number of components (including the instrument iteself). <strong>The component index for a detector is EQUAL to the detector index</strong>, this is an important point to understand. In other words, a detector with a Detector Index of 5, for the purposes of working with a <code class="docutils literal notranslate"><span class="pre">DetectorInfo</span></code> and  will have a Component Index of 5, when working with a <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code>. Explained in yet another way: The first 0 - n components referenced in the <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> are detectors, where n is the total number of detectors. This guarantee can be leveraged to provide speedups, as some of the examples will show.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> object is accessed by an index going from 0 to the number of components (including the instrument itself). <strong>The component index for a detector is EQUAL to the detector index</strong>, this is an important point to understand. In other words, a detector with a Detector Index of 5, for the purposes of working with a <code class="docutils literal notranslate"><span class="pre">DetectorInfo</span></code> and  will have a Component Index of 5, when working with a <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code>. Explained in yet another way: The first 0 - n components referenced in the <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> are detectors, where n is the total number of detectors. This guarantee can be leveraged to provide speedups, as some of the examples will show.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">ComponentID</span></code> for compatibility with older code, and be extracted from <code class="docutils literal notranslate"><span class="pre">ComponentInfo::componentID(componentIndex)</span></code>, but such calls should be avoided where possible.</p>
 <p>It is also possible to use the method <code class="docutils literal notranslate"><span class="pre">componentInfo.indexOf(componentID)</span></code> to get the index for a particular component ID. However, this is a call to a lookup in an unordered map, so is an expensive calculation which should be avoided where possible.</p>
 <p><strong>One should NEVER expose a Component Index or Detector Index through a user facing interface, such an algorithm or fit function.</strong>. Detector Index and Component Indexes are internal concepts for fast enumeration. It is however desirable to translate from a <code class="docutils literal notranslate"><span class="pre">ComponentIndex</span></code> via <code class="docutils literal notranslate"><span class="pre">ComponentInfo::indexOf</span></code> to as early as possible and in such a way to avoid repeated calls to this method, as stated above. Likewise, conversion back to a <code class="docutils literal notranslate"><span class="pre">ComponentIndex</span></code>, if so required, should be done as infrequently and, as late as possible.</p>
@@ -704,7 +744,7 @@ same one: the component closest to the root, searching breadth-first. Unlike
 <section id="useful-tips">
 <h4>Useful Tips<a class="headerlink" href="#useful-tips" title="Link to this heading">#</a></h4>
 <ul class="simple">
-<li><p>Creation of <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> is not cheap enough to perform uncessarily inside loops. For const access, <code class="docutils literal notranslate"><span class="pre">ws.componentInfo()</span></code> should be called outside of loops that enumerate over all components.</p></li>
+<li><p>Creation of <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> is not cheap enough to perform unnecessarily inside loops. For const access, <code class="docutils literal notranslate"><span class="pre">ws.componentInfo()</span></code> should be called outside of loops that enumerate over all components.</p></li>
 <li><p>If a <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> object is required for more than one workspace, include the workspace name in the variable name to avoid confusion.</p></li>
 <li><p>Get the <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> object as a const-ref and use <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">auto</span> <span class="pre">&amp;componentInfo</span> <span class="pre">=</span> <span class="pre">ws-&gt;componentInfo();</span></code>, do not get a non-const reference unless you really do need to modify the object, and ensure that the <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> is always included to prevent accidental copies.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> is widely forward declared. Ensure that you import - <code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&quot;MantidGeometry/Instrument/ComponentInfo.h&quot;</span></code></p></li>

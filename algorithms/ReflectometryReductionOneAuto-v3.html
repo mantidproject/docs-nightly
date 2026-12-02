@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ReflectometryReductionOneAuto v3 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>ReflectometryReductionOneAuto v3 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms/ReflectometryReductionOneAuto-v3';</script>
@@ -1217,6 +1217,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1504,271 +1505,277 @@
 <td><p>True</p></td>
 <td><p>Moves detectors to twoTheta if ThetaIn or ThetaLogName is given</p></td>
 </tr>
-<tr class="row-odd"><td><p>DetectorCorrectionType</p></td>
+<tr class="row-odd"><td><p>PreserveInputWorkspace</p></td>
+<td><p>Input</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>Preserve the input workspace during detector correction and bank masking. Disable only when the caller owns a disposable working copy.</p></td>
+</tr>
+<tr class="row-even"><td><p>DetectorCorrectionType</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p>VerticalShift</p></td>
 <td><p>When correcting detector positions, this determines whether detectorsshould be shifted vertically or rotated around the sample position. Allowed values: [‘RotateAroundSample’, ‘VerticalShift’]</p></td>
 </tr>
-<tr class="row-even"><td><p>WavelengthMin</p></td>
+<tr class="row-odd"><td><p>WavelengthMin</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Wavelength Min in angstroms</p></td>
 </tr>
-<tr class="row-odd"><td><p>WavelengthMax</p></td>
+<tr class="row-even"><td><p>WavelengthMax</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Wavelength Max in angstroms</p></td>
 </tr>
-<tr class="row-even"><td><p>I0MonitorIndex</p></td>
+<tr class="row-odd"><td><p>I0MonitorIndex</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>I0 monitor workspace index</p></td>
 </tr>
-<tr class="row-odd"><td><p>MonitorBackgroundWavelengthMin</p></td>
+<tr class="row-even"><td><p>MonitorBackgroundWavelengthMin</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Wavelength minimum for monitor background subtraction in angstroms.</p></td>
 </tr>
-<tr class="row-even"><td><p>MonitorBackgroundWavelengthMax</p></td>
+<tr class="row-odd"><td><p>MonitorBackgroundWavelengthMax</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Wavelength maximum for monitor background subtraction in angstroms.</p></td>
 </tr>
-<tr class="row-odd"><td><p>MonitorIntegrationWavelengthMin</p></td>
+<tr class="row-even"><td><p>MonitorIntegrationWavelengthMin</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Wavelength minimum for integration in angstroms.</p></td>
 </tr>
-<tr class="row-even"><td><p>MonitorIntegrationWavelengthMax</p></td>
+<tr class="row-odd"><td><p>MonitorIntegrationWavelengthMax</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Wavelength maximum for integration in angstroms.</p></td>
 </tr>
-<tr class="row-odd"><td><p>NormalizeByIntegratedMonitors</p></td>
+<tr class="row-even"><td><p>NormalizeByIntegratedMonitors</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>True</p></td>
 <td><p>Normalize by dividing by the integrated monitors.</p></td>
 </tr>
-<tr class="row-even"><td><p>SubtractBackground</p></td>
+<tr class="row-odd"><td><p>SubtractBackground</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
 <td><p>If true then perform background subtraction</p></td>
 </tr>
-<tr class="row-odd"><td><p>BackgroundProcessingInstructions</p></td>
+<tr class="row-even"><td><p>BackgroundProcessingInstructions</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>These processing instructions will be passed to the background subtraction algorithm</p></td>
 </tr>
-<tr class="row-even"><td><p>BackgroundCalculationMethod</p></td>
+<tr class="row-odd"><td><p>BackgroundCalculationMethod</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p>PerDetectorAverage</p></td>
 <td><p>The type of background reduction to perform. Allowed values: [‘PerDetectorAverage’, ‘Polynomial’, ‘AveragePixelFit’]</p></td>
 </tr>
-<tr class="row-odd"><td><p>DegreeOfPolynomial</p></td>
+<tr class="row-even"><td><p>DegreeOfPolynomial</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p>0</p></td>
 <td><p>Degree of the fitted polynomial.</p></td>
 </tr>
-<tr class="row-even"><td><p>CostFunction</p></td>
+<tr class="row-odd"><td><p>CostFunction</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p>Least squares</p></td>
 <td><p>The cost function to be passed to the Fit algorithm. Allowed values: [‘Least squares’, ‘Unweighted least squares’]</p></td>
 </tr>
-<tr class="row-odd"><td><p>FirstTransmissionRun</p></td>
+<tr class="row-even"><td><p>FirstTransmissionRun</p></td>
 <td><p>Input</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>First transmission run, or the low wavelength transmission run if SecondTransmissionRun is also provided.</p></td>
 </tr>
-<tr class="row-even"><td><p>SecondTransmissionRun</p></td>
+<tr class="row-odd"><td><p>SecondTransmissionRun</p></td>
 <td><p>Input</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>Second, high wavelength transmission run. Optional. Causes the FirstTransmissionRun to be treated as the low wavelength transmission run.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Params</p></td>
+<tr class="row-even"><td><p>Params</p></td>
 <td><p>Input</p></td>
 <td><p>dbl list</p></td>
 <td></td>
 <td><p>A comma separated list of first bin boundary, width, last bin boundary. These parameters are used for stitching together transmission runs. Values are in wavelength (angstroms). This input is only needed if a SecondTransmission run is provided.</p></td>
 </tr>
-<tr class="row-even"><td><p>StartOverlap</p></td>
+<tr class="row-odd"><td><p>StartOverlap</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Start wavelength for stitching transmission runs together. Only used if a second transmission run is provided.</p></td>
 </tr>
-<tr class="row-odd"><td><p>EndOverlap</p></td>
+<tr class="row-even"><td><p>EndOverlap</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>End wavelength (angstroms) for stitching transmission runs together. Only used if a second transmission run is provided.</p></td>
 </tr>
-<tr class="row-even"><td><p>ScaleRHSWorkspace</p></td>
+<tr class="row-odd"><td><p>ScaleRHSWorkspace</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>True</p></td>
 <td><p>Scale the right-hand-side or left-hand-side workspace. Only used if a second transmission run is provided.</p></td>
 </tr>
-<tr class="row-odd"><td><p>TransmissionProcessingInstructions</p></td>
+<tr class="row-even"><td><p>TransmissionProcessingInstructions</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>These processing instructions will be passed to the transmission workspace algorithm</p></td>
 </tr>
-<tr class="row-even"><td><p>CorrectionAlgorithm</p></td>
+<tr class="row-odd"><td><p>CorrectionAlgorithm</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p>AutoDetect</p></td>
 <td><p>The type of correction to perform. Allowed values: [‘None’, ‘AutoDetect’, ‘PolynomialCorrection’, ‘ExponentialCorrection’]</p></td>
 </tr>
-<tr class="row-odd"><td><p>Polynomial</p></td>
+<tr class="row-even"><td><p>Polynomial</p></td>
 <td><p>Input</p></td>
 <td><p>dbl list</p></td>
 <td></td>
 <td><p>Coefficients to be passed to the PolynomialCorrection algorithm.</p></td>
 </tr>
-<tr class="row-even"><td><p>C0</p></td>
+<tr class="row-odd"><td><p>C0</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p>0</p></td>
 <td><p>C0 value to be passed to the ExponentialCorrection algorithm.</p></td>
 </tr>
-<tr class="row-odd"><td><p>C1</p></td>
+<tr class="row-even"><td><p>C1</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p>0</p></td>
 <td><p>C1 value to be passed to the ExponentialCorrection algorithm.</p></td>
 </tr>
-<tr class="row-even"><td><p>MomentumTransferMin</p></td>
+<tr class="row-odd"><td><p>MomentumTransferMin</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Minimum Q value in IvsQ Workspace. Used for Rebinning the IvsQ Workspace</p></td>
 </tr>
-<tr class="row-odd"><td><p>MomentumTransferStep</p></td>
+<tr class="row-even"><td><p>MomentumTransferStep</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Resolution value in IvsQ Workspace. Used for Rebinning the IvsQ Workspace. This value will be made minus to apply logarithmic rebinning. If you wish to have linear bin-widths then please provide a negative value.</p></td>
 </tr>
-<tr class="row-even"><td><p>MomentumTransferMax</p></td>
+<tr class="row-odd"><td><p>MomentumTransferMax</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Maximum Q value in IvsQ Workspace. Used for Rebinning the IvsQ Workspace</p></td>
 </tr>
-<tr class="row-odd"><td><p>ScaleFactor</p></td>
+<tr class="row-even"><td><p>ScaleFactor</p></td>
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
 <td><p>Factor you wish to scale Q workspace by.</p></td>
 </tr>
-<tr class="row-even"><td><p>PolarizationAnalysis</p></td>
+<tr class="row-odd"><td><p>PolarizationAnalysis</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
 <td><p>Apply polarization corrections</p></td>
 </tr>
-<tr class="row-odd"><td><p>FloodCorrection</p></td>
+<tr class="row-even"><td><p>FloodCorrection</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p>Workspace</p></td>
 <td><p>The way to apply flood correction: Workspace - use FloodWorkspace property to get the flood workspace, ParameterFile - use parameters in the parameter file to construct and apply flood correction workspace. Allowed values: [‘Workspace’, ‘ParameterFile’, ‘None’]</p></td>
 </tr>
-<tr class="row-even"><td><p>FloodWorkspace</p></td>
+<tr class="row-odd"><td><p>FloodWorkspace</p></td>
 <td><p>Input</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>A flood workspace to apply; if empty and FloodCorrection is ‘Workspace’ then no correction is applied.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Debug</p></td>
+<tr class="row-even"><td><p>Debug</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
 <td><p>Whether to enable the output of extra workspaces.</p></td>
 </tr>
-<tr class="row-even"><td><p>Diagnostics</p></td>
+<tr class="row-odd"><td><p>Diagnostics</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
 <td><p>Whether to enable the output of interim workspaces for debugging purposes.</p></td>
 </tr>
-<tr class="row-odd"><td><p>OutputWorkspaceBinned</p></td>
+<tr class="row-even"><td><p>OutputWorkspaceBinned</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/Workspace.html#mantid.api.Workspace" title="mantid.api.Workspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Workspace</span></code></a></p></td>
 <td></td>
 <td><p>Output workspace in Q (rebinned workspace)</p></td>
 </tr>
-<tr class="row-even"><td><p>OutputWorkspace</p></td>
+<tr class="row-odd"><td><p>OutputWorkspace</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/Workspace.html#mantid.api.Workspace" title="mantid.api.Workspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Workspace</span></code></a></p></td>
 <td></td>
 <td><p>Output workspace in Q (native binning)</p></td>
 </tr>
-<tr class="row-odd"><td><p>OutputWorkspaceWavelength</p></td>
+<tr class="row-even"><td><p>OutputWorkspaceWavelength</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/Workspace.html#mantid.api.Workspace" title="mantid.api.Workspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Workspace</span></code></a></p></td>
 <td></td>
 <td><p>Output workspace in wavelength</p></td>
 </tr>
-<tr class="row-even"><td><p>OutputWorkspaceTransmission</p></td>
+<tr class="row-odd"><td><p>OutputWorkspaceTransmission</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>Output transmissison workspace in wavelength</p></td>
 </tr>
-<tr class="row-odd"><td><p>OutputWorkspaceFirstTransmission</p></td>
+<tr class="row-even"><td><p>OutputWorkspaceFirstTransmission</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>First transmissison workspace in wavelength</p></td>
 </tr>
-<tr class="row-even"><td><p>OutputWorkspaceSecondTransmission</p></td>
+<tr class="row-odd"><td><p>OutputWorkspaceSecondTransmission</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>Second transmissison workspace in wavelength</p></td>
 </tr>
-<tr class="row-odd"><td><p>PolarizationEfficiencies</p></td>
+<tr class="row-even"><td><p>PolarizationEfficiencies</p></td>
 <td><p>Input</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td></td>
 <td><p>A workspace to be used for polarization analysis that contains the efficiency factors as histograms: P1, P2, F1 and F2 in the Wildes method and Pp, Ap, Rho and Alpha for Fredrikze.</p></td>
 </tr>
-<tr class="row-even"><td><p>PolarizationCorrectionInputSpinStateOrder</p></td>
+<tr class="row-odd"><td><p>PolarizationCorrectionInputSpinStateOrder</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>The order of spin states in the input workspace group. For Wildes corrections this is the flipper configuration, e.g. ‘00,01,10,11’ or ‘0,1’. For Fredrikze corrections this is the input spin state order, e.g. ‘pa,ap,pp,aa’ or ‘p,a’. If left empty, the correction default from the parameter file or child algorithm is used.</p></td>
 </tr>
-<tr class="row-odd"><td><p>FredrikzePolarizationSpinStateOrder</p></td>
+<tr class="row-even"><td><p>FredrikzePolarizationSpinStateOrder</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>Deprecated. Use PolarizationCorrectionInputSpinStateOrder instead.</p></td>
 </tr>
-<tr class="row-even"><td><p>ROIDetectorIDs</p></td>
+<tr class="row-odd"><td><p>ROIDetectorIDs</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>When detector IDs are provided, the algorithm will attempt to sum counts across each row of a RectangularDetector for a matrix workspace or for each member of a workspace group. Detectors not included in the given range will be masked before summing. This will only work correctly when the instrument definition file(IDF) contains a single RectangularDetector panel.</p></td>
 </tr>
-<tr class="row-odd"><td><p>HideSummedWorkspaces</p></td>
+<tr class="row-even"><td><p>HideSummedWorkspaces</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
@@ -1965,8 +1972,8 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Reflectometry/inc/MantidReflectometry/ReflectometryReductionOneAuto3.h">ReflectometryReductionOneAuto3.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Reflectometry/src/ReflectometryReductionOneAuto3.cpp">ReflectometryReductionOneAuto3.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Reflectometry/inc/MantidReflectometry/ReflectometryReductionOneAuto3.h">ReflectometryReductionOneAuto3.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Reflectometry/src/ReflectometryReductionOneAuto3.cpp">ReflectometryReductionOneAuto3.cpp</a></p>
 </section>
 </section>
 

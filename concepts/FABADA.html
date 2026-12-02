@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FABADA &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>FABADA &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -353,6 +353,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -447,13 +448,13 @@
 <span id="id1"></span><h1>FABADA<a class="headerlink" href="#fabada" title="Link to this heading">#</a></h1>
 <p>FABADA is a fitting algorithm for Bayesian data analysis, the theory of which is
 detailed here: <a class="reference external" href="https://doi.org/10.1088/1742-6596/325/1/012006">https://doi.org/10.1088/1742-6596/325/1/012006</a></p>
-<p>This documentation covers details of it’s implementation in Mantid.</p>
+<p>This documentation covers details of its implementation in Mantid.</p>
 <section id="important-notes">
 <h2>Important Notes<a class="headerlink" href="#important-notes" title="Link to this heading">#</a></h2>
 <p>Currently in order to use FABADA the cost function must be set to Least Squares.</p>
 <p>The values for ChainLength and MaxIterations should be set to relatively high
-values where <span class="math notranslate nohighlight">\(MaxIterations &gt; 2 * ChainLength\)</span> (e.g. MaxIterations = 20^6
-and ChainLength = 10^6).</p>
+values where <span class="math notranslate nohighlight">\(MaxIterations &gt; 2 * ChainLength\)</span> (e.g. MaxIterations = 2000000
+and ChainLength = 1000000).</p>
 <p>Currently the starting values used for each parameter are required to be a
 fairly good estimate of the actual value, in the event that a parameter is not
 estimated to sufficient accuracy convergence of the parameters will not be
@@ -471,7 +472,24 @@ the chain outputs.</p>
 <dt>ConvergenceCriteria</dt><dd><p>The threshold variation in the cost function due to the change in a parameter
 under which it is assumed that the parameter has reached convergence.</p>
 </dd>
+<dt>InnactiveConvergenceCriterion</dt><dd><p>Number of inactive regenerations after which a parameter is considered to be
+converged (default 5).</p>
+</dd>
 <dt>JumpAcceptanceRate</dt><dd><p>The desired percentage of acceptance for new parameters (typically 0.666)</p>
+</dd>
+<dt>SimAnnealingApplied</dt><dd><p>Whether the minimization should be run with Simulated Annealing (default
+false).</p>
+</dd>
+<dt>MaximumTemperature</dt><dd><p>Simulated Annealing maximum temperature (default 10).</p>
+</dd>
+<dt>NumRefrigerationSteps</dt><dd><p>Simulated Annealing number of temperature changes (default 5).</p>
+</dd>
+<dt>SimAnnealingIterations</dt><dd><p>Number of iterations for the Simulated Annealing (default 10000).</p>
+</dd>
+<dt>Overexploration</dt><dd><p>Set to true if temperatures below 1 are desired for overexploration. This is
+useful to find the exact minimum (default false).</p>
+</dd>
+<dt>NumberBinsPDF</dt><dd><p>Number of bins used for the output PDFs (default 20).</p>
 </dd>
 </dl>
 </section>
@@ -505,8 +523,8 @@ This is output as a TableWorkspace.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws_data</span> <span class="o">=</span> <span class="n">Load</span><span class="p">(</span><span class="n">Filename</span><span class="o">=</span><span class="s1">'irs26176_graphite002_red.nxs'</span><span class="p">)</span>
 <span class="n">ws_res</span> <span class="o">=</span> <span class="n">Load</span><span class="p">(</span><span class="n">Filename</span><span class="o">=</span><span class="s1">'irs26173_graphite002_res.nxs'</span><span class="p">)</span>
 
-<span class="n">function_str</span> <span class="o">=</span> <span class="s1">'composite=Convolution,FixResolution=tue,NumDeriv=false;name=Resolution,Workspace=ws_res,WorkspaceIndex=0;(composite=CompositeFunction,NumDeriv=true;name=Lorentzian,Amplitude=1,PeakCentre=0.01,FWHM=0.5;name=Lorentzian,Amplitude=1,PeakCentre=0.01,FWHM=0.5)'</span>
-<span class="n">minimizer_str</span> <span class="o">=</span> <span class="s2">"FABADA,Chain Length=1000000,Steps between values=10,Convergence Criteria=0.01,PDF=pdf,Chains=chain,Converged chain=conv,Cost Function Table=CostFunction,Parameter Erros =Errors"</span>
+<span class="n">function_str</span> <span class="o">=</span> <span class="s1">'composite=Convolution,FixResolution=true,NumDeriv=false;name=Resolution,Workspace=ws_res,WorkspaceIndex=0;(composite=CompositeFunction,NumDeriv=true;name=Lorentzian,Amplitude=1,PeakCentre=0.01,FWHM=0.5;name=Lorentzian,Amplitude=1,PeakCentre=0.01,FWHM=0.5)'</span>
+<span class="n">minimizer_str</span> <span class="o">=</span> <span class="s2">"FABADA,ChainLength=1000000,StepsBetweenValues=10,ConvergenceCriteria=0.01,PDF=pdf,Chains=chain,ConvergedChain=conv,CostFunctionTable=CostFunction,Parameters=Errors"</span>
 
 <span class="n">Fit</span><span class="p">(</span><span class="n">Function</span> <span class="o">=</span> <span class="n">function_str</span><span class="p">,</span><span class="n">InputWorkspace</span><span class="o">=</span><span class="n">ws_data</span><span class="p">,</span><span class="n">WorkspaceIndex</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">StartX</span><span class="o">=-</span><span class="mf">0.25</span><span class="p">,</span><span class="n">EndX</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span><span class="n">CreateOutput</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">Output</span> <span class="o">=</span> <span class="s1">'result'</span><span class="p">,</span><span class="n">OutputCompositeMembers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">MaxIterations</span><span class="o">=</span><span class="mi">2000000</span><span class="p">,</span> <span class="n">Minimizer</span><span class="o">=</span><span class="n">minimizer_str</span><span class="p">)</span>
 </pre></div>

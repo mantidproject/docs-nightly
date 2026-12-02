@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>PeaksWorkspace &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>PeaksWorkspace &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../../../../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/python/mantid/dataobjects/PeaksWorkspace';</script>
@@ -374,6 +374,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../kernel/StringTimeSeriesProperty.html">StringTimeSeriesProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/TimeSeriesProperty.html">TimeSeriesProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/TimeSeriesPropertyStatistics.html">TimeSeriesPropertyStatistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../kernel/UInt32ArrayProperty.html">UInt32ArrayProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/UIntPropertyWithValue.html">UIntPropertyWithValue</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/ULongLongPropertyWithValue.html">ULongLongPropertyWithValue</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/ULongPropertyWithValue.html">ULongPropertyWithValue</a></li>
@@ -556,6 +557,7 @@
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../plots/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mantid.plots</span></code></a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mantid.utils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../utils/logging.html">log_to_python</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../utils/reflectometry.html">Reflectometry Utilities</a></li>
 </ul>
 </details></li>
@@ -677,7 +679,7 @@
 </ul>
 <section id="the-peak-shape">
 <span id="id1"></span><h3>The Peak Shape<a class="headerlink" href="#the-peak-shape" title="Link to this heading">#</a></h3>
-<p>Each Peak object contains a PeakShape. Typically the integration algorithms which act on, and return PeaksWorkspaces set the shape of the peaks. The PeakShape is owned by the Peak, not the PeaksWorkspace, so when PeaksWorkspaces are split, or concatinated, the integration shapes are unaltered. Aside from the Null Peak Shape, each peak shape contains at least the following information.</p>
+<p>Each Peak object contains a PeakShape. Typically the integration algorithms which act on, and return PeaksWorkspaces set the shape of the peaks. The PeakShape is owned by the Peak, not the PeaksWorkspace, so when PeaksWorkspaces are split, or concatenated, the integration shapes are unaltered. Aside from the Null Peak Shape, each peak shape contains at least the following information.</p>
 <ul class="simple">
 <li><p>The algorithm used to perform the integration</p></li>
 <li><p>The version of the algorithm used to perform the integration</p></li>
@@ -1015,6 +1017,12 @@ the Points to Bins. The Output Workspace will contains Bins.</p>
 <span class="sig-name descname"><span class="pre">getPlotType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">(ITableWorkspace)self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">(object)column</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span> <span class="pre">:</span></span></span><a class="headerlink" href="#mantid.dataobjects.PeaksWorkspace.getPlotType" title="Link to this definition">#</a></dt>
 <dd><p>Get the plot type of given column as an integer. Accepts column name or index. 
 Possible return values: (0 = None, 1 = X, 2 = Y, 3 = Z, 4 = xErr, 5 = yErr, 6 = Label).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mantid.dataobjects.PeaksWorkspace.getReferenceFrame">
+<span class="sig-name descname"><span class="pre">getReferenceFrame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">(ExperimentInfo)self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">mantid.geometry._geometry.ReferenceFrame</span> <span class="pre">:</span></span></span><a class="headerlink" href="#mantid.dataobjects.PeaksWorkspace.getReferenceFrame" title="Link to this definition">#</a></dt>
+<dd><p>Return the reference frame of the instrument for this experiment.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1402,6 +1410,7 @@ Possible type values: (0 = None, 1 = X, 2 = Y, 3 = Z, 4 = xErr, 5 = yErr, 6 = La
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getNumberPeaks"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getNumberPeaks()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getPeak"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getPeak()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getPlotType"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getPlotType()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getReferenceFrame"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getReferenceFrame()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getResourceFilenames"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getResourceFilenames()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getRun"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getRun()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.dataobjects.PeaksWorkspace.getRunNumber"><code class="docutils literal notranslate"><span class="pre">PeaksWorkspace.getRunNumber()</span></code></a></li>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>HFIRPowderReduction v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>HFIRPowderReduction v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1219,6 +1219,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1458,7 +1459,7 @@
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
-<td><p>Sample IPTS number to load from</p></td>
+<td><p>Optional sample IPTS number to load from. If left empty, the IPTS is looked up from the run numbers</p></td>
 </tr>
 <tr class="row-even"><td><p>SampleRunNumbers</p></td>
 <td><p>Input</p></td>
@@ -1476,7 +1477,7 @@
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
-<td><p>Vanadium IPTS number to load from</p></td>
+<td><p>Optional vanadium IPTS number to load from. If left empty, the IPTS is looked up from the run numbers</p></td>
 </tr>
 <tr class="row-odd"><td><p>VanadiumRunNumbers</p></td>
 <td><p>Input</p></td>
@@ -1494,7 +1495,7 @@
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
-<td><p>Vanadium background IPTS number to load from</p></td>
+<td><p>Optional vanadium background IPTS number to load from. If left empty, the IPTS is looked up from the run numbers</p></td>
 </tr>
 <tr class="row-even"><td><p>VanadiumBackgroundRunNumbers</p></td>
 <td><p>Input</p></td>
@@ -1512,7 +1513,7 @@
 <td><p>Input</p></td>
 <td><p>number</p></td>
 <td><p><em>Optional</em></p></td>
-<td><p>Sample background IPTS number to load from</p></td>
+<td><p>Optional sample background IPTS number to load from. If left empty, the IPTS is looked up from the run numbers</p></td>
 </tr>
 <tr class="row-odd"><td><p>SampleBackgroundRunNumbers</p></td>
 <td><p>Input</p></td>
@@ -1542,7 +1543,7 @@
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
-<td><p>Optional instrument definition file (IDF). If provided, it overrides the instrument geometry that would otherwise be determined by the sample file. Allowed extensions: [‘.xml’]</p></td>
+<td><p>Optional instrument definition file (IDF). If provided, it overrides the instrument geometry that would otherwise be determined by the sample file. For MIDAS, the standard mask (ApplyMask) assumes the IDF keeps the standard detector ID numbering of 512 consecutive IDs per tube. Allowed extensions: [‘.xml’]</p></td>
 </tr>
 <tr class="row-even"><td><p>Wavelength</p></td>
 <td><p>Input</p></td>
@@ -1690,11 +1691,32 @@
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h2>
 <p>This algorithm is used to reduce powder diffraction data from the HFIR instruments at ORNL. It is a
 workflow algorithm that uses several other algorithms to perform the reduction. The input data can be
-specified either as a list of files or as an IPTS number and a list of run numbers. This works for both WAND and MIDAS instruments.
+specified either as a list of files or as a list of run numbers. The IPTS number of the runs is optional: when it is left
+empty, it is looked up from the run numbers through the data catalog, so the IPTS only needs to be given if the lookup
+is not available. This works for both WAND and MIDAS instruments.
 Reducing WAND^2 data with HFIRPowderReduction is very similar to using <a class="reference internal" href="WANDPowderReduction-v1.html#algm-wandpowderreduction"><span class="std std-ref">WANDPowderReduction v1</span></a>, but with some differences in the input parameters,
 and reduction steps are slightly modified.</p>
 <p>By default the instrument geometry is determined by the sample file. An instrument definition file (IDF) can
 optionally be supplied through the <code class="docutils literal notranslate"><span class="pre">IDFFilename</span></code> property to override the geometry used by the sample file.</p>
+</section>
+<section id="masking">
+<h2>Masking<a class="headerlink" href="#masking" title="Link to this heading">#</a></h2>
+<p>When <code class="docutils literal notranslate"><span class="pre">ApplyMask</span></code> is enabled (the default), a standard mask is applied when the data are loaded.
+For WAND<sup>2</sup> this is the mask applied by <a class="reference internal" href="LoadWAND-v1.html#algm-loadwand"><span class="std std-ref">LoadWAND v1</span></a>. For MIDAS, the first 40 and last
+40 pixels of every 512-pixel detector tube are masked. These pixels lie outside the active length of
+the detector tubes and do not count neutrons. The number of masked pixels is an approximate default.
+If it is not suitable for an experiment, supply a <code class="docutils literal notranslate"><span class="pre">MaskWorkspace</span></code>. With <code class="docutils literal notranslate"><span class="pre">ApplyMask</span></code> enabled, the
+<code class="docutils literal notranslate"><span class="pre">MaskWorkspace</span></code> is combined with the standard mask. To replace the standard mask entirely, set
+<code class="docutils literal notranslate"><span class="pre">ApplyMask</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>The MIDAS mask is defined by detector ID, not by the instrument geometry, so it is also applied when a
+custom IDF is supplied through <code class="docutils literal notranslate"><span class="pre">IDFFilename</span></code>. It assumes the standard MIDAS detector numbering:
+112 tubes (7 banks of 16 tubes) of 512 pixels each, with detector IDs starting at 0 and running
+consecutively along each tube, one tube after another. In each tube, the pixels with IDs
+<code class="docutils literal notranslate"><span class="pre">512*t</span></code> to <code class="docutils literal notranslate"><span class="pre">512*t</span> <span class="pre">+</span> <span class="pre">39</span></code> and <code class="docutils literal notranslate"><span class="pre">512*t</span> <span class="pre">+</span> <span class="pre">472</span></code> to <code class="docutils literal notranslate"><span class="pre">512*t</span> <span class="pre">+</span> <span class="pre">511</span></code> are masked, where <code class="docutils literal notranslate"><span class="pre">t</span></code> is the tube index.
+A custom IDF must keep this numbering for the standard mask to cover the tube ends. If it uses a
+different numbering, the standard mask may cover the wrong pixels. In that case, set <code class="docutils literal notranslate"><span class="pre">ApplyMask</span></code> to
+<code class="docutils literal notranslate"><span class="pre">False</span></code> and supply an appropriate <code class="docutils literal notranslate"><span class="pre">MaskWorkspace</span></code> instead. Detector IDs in the mask that are not in
+the custom IDF are ignored.</p>
 </section>
 <section id="binning">
 <h2>Binning<a class="headerlink" href="#binning" title="Link to this heading">#</a></h2>
@@ -1771,16 +1793,16 @@ corresponding subtraction is skipped.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SampleFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">SampleIPTS</span></code> and <code class="docutils literal notranslate"><span class="pre">SampleRunNumbers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SampleFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">SampleRunNumbers</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">SampleIPTS</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S_B\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SampleBackgroundFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">SampleBackgroundIPTS</span></code> and <code class="docutils literal notranslate"><span class="pre">SampleBackgroundRunNumbers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SampleBackgroundFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">SampleBackgroundRunNumbers</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">SampleBackgroundIPTS</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(V\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VanadiumFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">VanadiumIPTS</span></code> and <code class="docutils literal notranslate"><span class="pre">VanadiumRunNumbers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VanadiumFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">VanadiumRunNumbers</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">VanadiumIPTS</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(V_B\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VanadiumBackgroundFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">VanadiumBackgroundIPTS</span></code> and <code class="docutils literal notranslate"><span class="pre">VanadiumBackgroundRunNumbers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VanadiumBackgroundFilename</span></code>, or <code class="docutils literal notranslate"><span class="pre">VanadiumBackgroundRunNumbers</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">VanadiumBackgroundIPTS</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(c_X\)</span></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">NormaliseBy</span></code></p></td>
@@ -1834,15 +1856,18 @@ radii of the vanadium and sample cylinders as above. This requires
 where consecutive runs are collapsed into ranges. For IPTS-1234 this gives <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5</span></code> for the single run 5,
 <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5-7</span></code> for the runs 5 to 7, <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5-7_9-10</span></code> for the runs 5 to 7 and 9 to 10, and
 <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5_7_9</span></code> for the runs 5, 7 and 9. The IPTS and run numbers are taken from <code class="docutils literal notranslate"><span class="pre">SampleIPTS</span></code> and
-<code class="docutils literal notranslate"><span class="pre">SampleRunNumbers</span></code>, or from the paths in <code class="docutils literal notranslate"><span class="pre">SampleFilename</span></code> when those files are in the standard HFIR layout.
+<code class="docutils literal notranslate"><span class="pre">SampleRunNumbers</span></code>, with the IPTS looked up from the runs when <code class="docutils literal notranslate"><span class="pre">SampleIPTS</span></code> is empty, or from the paths in
+<code class="docutils literal notranslate"><span class="pre">SampleFilename</span></code> when those files are in the standard HFIR layout.
 When <code class="docutils literal notranslate"><span class="pre">OutputDirectory</span></code> is a directory, the saved files are named after the output workspace, so the reduction of
-runs 5 to 7 of IPTS-1234 is saved as <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5-7.dat</span></code> and <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5-7.nxs</span></code>.</p>
+runs 5 to 7 of IPTS-1234 is saved as <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5-7.dat</span></code> and <code class="docutils literal notranslate"><span class="pre">IPTS1234_Run5-7.nxs</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">.dat</span></code> file holds space separated X, Y and E columns with no header lines, and the spectra are separated by
+an empty line.</p>
 <p><strong>Categories</strong>: <a class="reference external" href="categories/AlgorithmIndex.html">AlgorithmIndex</a> | <a class="reference external" href="categories/DataHandling/Nexus.html">DataHandling\Nexus</a></p>
 </section>
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/HFIRPowderReduction.py">HFIRPowderReduction.py</a></p>
+<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/HFIRPowderReduction.py">HFIRPowderReduction.py</a></p>
 </section>
 </section>
 
@@ -1896,6 +1921,7 @@ runs 5 to 7 of IPTS-1234 is saved as <code class="docutils literal notranslate">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#masking">Masking</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#binning">Binning</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduction-formula">Reduction formula</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normalisation">Normalisation</a></li>

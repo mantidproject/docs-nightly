@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>IntegratePeaksShapeMD v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>IntegratePeaksShapeMD v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,9 +40,11 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms/IntegratePeaksShapeMD-v1';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -1217,6 +1219,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1486,11 +1489,53 @@
 <td><p>False</p></td>
 <td><p>Only used if ProfileFit is true. If true, also refine each peak’s center by a bounded Gauss-Newton correction (capped at one standard deviation from the peak’s stored Q) as part of the profile fit, instead of keeping it fixed at the peak’s stored Q. The peak’s stored Q is not modified; the correction is used only for this integration.</p></td>
 </tr>
+<tr class="row-even"><td><p>AdjustShape</p></td>
+<td><p>Input</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Only used if ProfileFit is true. If true, also refine the shape (covariance) of each peak whose intensity is at least AdjustShapeMinSignalToNoise standard deviations, as part of the profile fit, with each principal standard deviation kept within MaxShapeChange of the peak’s stored shape; weaker peaks, and peaks that fall below AdjustShapeMinSignalToNoise once the uncertainty of the refined shape is included, keep their stored shape. The refined shape is written to the output peak. With AdjustCenter too, the center is refined only together with the shape, within MaxCenterShift of the stored center, starting from the mode of the counts if the peak is more significant there, so peaks that keep their stored shape keep their stored center. With normalization, if any input intensities are positive (e.g. structure factors from PredictPeaks), how far each peak’s shape and center may move is scaled by the signal to noise expected of it from them, and peaks expected to be too weak keep their stored shapes; the intensities are always fitted from the events.</p></td>
+</tr>
+<tr class="row-odd"><td><p>AdjustShapeMinSignalToNoise</p></td>
+<td><p>Input</p></td>
+<td><p>number</p></td>
+<td><p>10</p></td>
+<td><p>Only used if AdjustShape is true. The smallest intensity over its standard deviation (from a fit with the stored shape) for which a peak’s shape is refined.</p></td>
+</tr>
+<tr class="row-even"><td><p>MaxShapeChange</p></td>
+<td><p>Input</p></td>
+<td><p>number</p></td>
+<td><p>2</p></td>
+<td><p>Only used if AdjustShape is true. The largest factor by which each principal standard deviation of a refined shape may differ from the stored shape’s.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MaxCenterShift</p></td>
+<td><p>Input</p></td>
+<td><p>number</p></td>
+<td><p>3</p></td>
+<td><p>Only used if AdjustShape and AdjustCenter are true. The largest distance a refined center may move from the stored one, in standard deviations of the stored shape along each of its principal axes.</p></td>
+</tr>
+<tr class="row-even"><td><p>SolidAngleWorkspace</p></td>
+<td><p>Input</p></td>
+<td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
+<td></td>
+<td><p>An input workspace containing integrated vanadium (a measure of the solid angle), as used by MDNorm. If set together with FluxWorkspace, each peak’s intensity is normalized by flux and solid angle, and the InputWorkspace must have been cropped with CropWorkspaceForMDNorm.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FluxWorkspace</p></td>
+<td><p>Input</p></td>
+<td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
+<td></td>
+<td><p>An input workspace containing the integrated flux as a function of momentum, as used by MDNorm.</p></td>
+</tr>
 <tr class="row-even"><td><p>OutputWorkspace</p></td>
 <td><p>Output</p></td>
 <td><p>PeaksWorkspace</p></td>
 <td><p><em>Mandatory</em></p></td>
 <td><p>The output PeaksWorkspace will be a copy of the input PeaksWorkspace with the peaks’ integrated intensities.</p></td>
+</tr>
+<tr class="row-odd"><td><p>OutputDiagnosticsWorkspace</p></td>
+<td><p>Output</p></td>
+<td><p><a class="reference internal" href="../api/python/mantid/dataobjects/TableWorkspace.html#mantid.dataobjects.TableWorkspace" title="mantid.dataobjects.TableWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TableWorkspace</span></code></a></p></td>
+<td></td>
+<td><p>Only used with SolidAngleWorkspace and FluxWorkspace. A table with one row per peak, giving the raw counts and normalization in the peak ellipsoid and background shell, the number of detector pixels covering the peak, and flags for peaks only partly covered by the momentum range of a pixel or by masked detectors, whether the peak’s shape was refined by AdjustShape, and the time spent integrating it. With ProfileFit, CountsPeak is the summed event weight in the fit region, CountsShell the fitted background counts, NormPeak the expected counts per unit intensity of the fitted peak, NormShell the normalization of the fit region, and the pixel count and flags refer to the fit region.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1518,13 +1563,12 @@ event workspace (e.g. a rebinned, background-subtracted, or otherwise
 corrected dataset) without re-deriving the peak shapes each time, or for
 comparing intensities obtained with a shape held fixed across multiple
 datasets.</p>
-<p>Peaks must be indexed with integral HKL values, in the same way as for
-<a class="reference internal" href="IntegrateEllipsoidsTwoStep-v1.html#algm-integrateellipsoidstwostep"><span class="std std-ref">IntegrateEllipsoidsTwoStep v1</span></a>: the indexed peaks are used to
-determine a <a class="reference internal" href="../concepts/Lattice.html#lattice"><span class="std std-ref">UB matrix</span></a>, whose inverse is used to assign each
-event to the nearest peak in reciprocal space. Only events within
-<em>RegionRadius</em> of a peak’s Q-vector are considered; this should be at least as
-large as the largest background outer radius among the peaks being
-integrated, or the background shell will be truncated.</p>
+<p>Peaks need not be indexed: each event is assigned to the peak whose Q-vector
+is nearest to it, so satellite and unindexed peaks are integrated as any
+other. Only events within <em>RegionRadius</em> of a peak’s Q-vector are
+considered; this should be at least as large as the largest background outer
+radius among the peaks being integrated, or the background shell will be
+truncated.</p>
 <p>If <em>UseOnePercentBackgroundCorrection</em> is enabled (the default), the top 1% of
 the background events are removed before background subtraction, to reduce
 sensitivity to intensity spikes from nearby peaks.</p>
@@ -1561,9 +1605,149 @@ center (weak peaks borrow a strong peak’s <em>shape</em>, but stay centered at
 their own stored Q). If <em>ProfileFit</em> and <em>AdjustCenter</em> are both enabled,
 the center is additionally refined by a bounded Gauss-Newton correction as
 part of the same fit, capped at one standard deviation of shift from the
-peak’s stored Q – a slight correction, not a free centroid search. This
-correction is only used for this integration; it is not written back to
-the peak’s stored position.</p>
+peak’s stored Q – a slight correction, not a free centroid search. The
+correction is written to the translation of the output peak’s shape; the
+peak’s stored Q is not changed.</p>
+<p>Events from masked detectors are not integrated.</p>
+</section>
+<section id="flux-and-solid-angle-normalization">
+<h3>Flux and solid angle normalization<a class="headerlink" href="#flux-and-solid-angle-normalization" title="Link to this heading">#</a></h3>
+<p>If <em>SolidAngleWorkspace</em> and <em>FluxWorkspace</em> are given, each peak’s
+intensity is normalized by the flux and solid angle, in the same units as
+summing the normalized signal of <a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a> times the voxel volume
+(in <span class="math notranslate nohighlight">\(\mathrm{\AA}^{-3}\)</span>) over the peak, but without binning. The two
+workspaces are the same as for <a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a>: integrated vanadium for
+the solid angle of each detector, and the integrated flux as a function of
+momentum. As for <a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a>, the <em>InputWorkspace</em> must first be
+cropped with <a class="reference internal" href="CropWorkspaceForMDNorm-v1.html#algm-cropworkspaceformdnorm"><span class="std std-ref">CropWorkspaceForMDNorm v1</span></a>, whose <code class="docutils literal notranslate"><span class="pre">MDNorm_low</span></code> and
+<code class="docutils literal notranslate"><span class="pre">MDNorm_high</span></code> logs give the momentum range measured by each detector.</p>
+<p>Each detector pixel <span class="math notranslate nohighlight">\(p\)</span> measures along the line
+<span class="math notranslate nohighlight">\(\mathbf{Q}(k) = k\,\mathbf{u}_p\)</span> in <span class="math notranslate nohighlight">\(Q_\mathrm{lab}\)</span>, for
+<span class="math notranslate nohighlight">\(k\)</span> between <code class="docutils literal notranslate"><span class="pre">MDNorm_low</span></code> and <code class="docutils literal notranslate"><span class="pre">MDNorm_high</span></code>, where
+<span class="math notranslate nohighlight">\(\mathbf{u}_p = \hat{\mathbf{k}}_i - \hat{\mathbf{k}}_{f,p}\)</span> (with the
+opposite sign for the Crystallography <code class="docutils literal notranslate"><span class="pre">Q.convention</span></code>). The line crosses an
+ellipsoid <span class="math notranslate nohighlight">\((\mathbf{Q} - \mathbf{c})^T M (\mathbf{Q} - \mathbf{c}) = 1\)</span>
+between the roots <span class="math notranslate nohighlight">\(k_1, k_2\)</span> of
+<span class="math notranslate nohighlight">\(a k^2 - 2 b k + d = 0\)</span>, with <span class="math notranslate nohighlight">\(a = \mathbf{u}_p^T M \mathbf{u}_p\)</span>,
+<span class="math notranslate nohighlight">\(b = \mathbf{u}_p^T M \mathbf{c}\)</span> and
+<span class="math notranslate nohighlight">\(d = \mathbf{c}^T M \mathbf{c} - 1\)</span>, so the normalization of the
+ellipsoid is</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{N} = q \sum_p \Omega_p \left[\Phi_p(k_2) - \Phi_p(k_1)\right],\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Omega_p\)</span> is the solid angle, <span class="math notranslate nohighlight">\(\Phi_p\)</span> the integrated
+flux (interpolated as <a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a> does) and <span class="math notranslate nohighlight">\(q\)</span> the proton
+charge, with <span class="math notranslate nohighlight">\(k_1, k_2\)</span> clipped to the pixel’s momentum range. This is
+what <a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a> sums over the voxels inside the ellipsoid, computed
+exactly for the ellipsoid instead of for voxels. Monitors, masked detectors
+and detectors missing from either workspace are left out.</p>
+<p>In count mode, the intensity is the background-subtracted mean normalized
+signal over the peak ellipsoid times its volume <span class="math notranslate nohighlight">\(V\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[I = V \left(\frac{N_\mathrm{peak}}{\mathcal{N}_\mathrm{peak}} -
+\frac{N_\mathrm{shell}}{\mathcal{N}_\mathrm{shell}}\right),\]</div>
+<p>with <span class="math notranslate nohighlight">\(N\)</span> the counts and <span class="math notranslate nohighlight">\(\mathcal{N}\)</span> the normalization of the
+peak ellipsoid and of the background shell. The shell is the region between
+the inner and outer background ellipsoids, so both its quantities are
+differences, <span class="math notranslate nohighlight">\(N_\mathrm{shell} = N_\mathrm{outer} - N_\mathrm{inner}\)</span>
+and <span class="math notranslate nohighlight">\(\mathcal{N}_\mathrm{shell} = \mathcal{N}_\mathrm{outer} -
+\mathcal{N}_\mathrm{inner}\)</span>. The uncertainty is
+propagated from the counts alone. <em>UseOnePercentBackgroundCorrection</em> is not
+used. Count mode is a ratio of sums: it divides the counts by the mean
+exposure over the ellipsoid rather than by the exposure where the peak is,
+so it equals the binned <a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a> result only when the exposure is
+uniform across the ellipsoid. The exposure falls off roughly as
+<span class="math notranslate nohighlight">\(1/k^2\)</span>, so this differs from the binned result by a few percent for
+large ellipsoids, and much more for peaks only partly covered by the
+detectors, for example by masked detectors or at the edge of a detector or
+of the momentum range.</p>
+<p>With <em>ProfileFit</em>, the normalization enters the expected counts of the
+likelihood instead. For a Gaussian peak <span class="math notranslate nohighlight">\(A\,g(\mathbf{Q})\)</span> (of peak
+height <span class="math notranslate nohighlight">\(A\)</span>) on a flat background <span class="math notranslate nohighlight">\(B\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\ln L = \sum_i w_i \ln\left(A\,g(\mathbf{Q}_i) + B\right)
+- A\,G(\mathbf{c}) - B\,\mathcal{N}_\mathrm{region},
+\qquad
+G(\mathbf{c}) = q \sum_p \Omega_p \int g(k\,\mathbf{u}_p)\,d\Phi_p(k),\]</div>
+<p>where the sum runs over the events and the integral over each pixel’s chord
+through the fit region, a sphere of <em>RegionRadius</em> about the peak, whose
+normalization is <span class="math notranslate nohighlight">\(\mathcal{N}_\mathrm{region}\)</span>. Along each line the
+Gaussian is a Gaussian in <span class="math notranslate nohighlight">\(k\)</span>, and <span class="math notranslate nohighlight">\(\Phi_p\)</span> is linear between its
+points, so the integral is evaluated exactly. The intensity is
+<span class="math notranslate nohighlight">\(I = (2\pi)^{3/2} \sigma_a \sigma_b \sigma_c A\)</span>, the integral of the
+fitted peak, and so it accounts for the exposure across the peak, including
+peaks only partly covered by the detectors. With <em>AdjustCenter</em>, the
+gradient of <span class="math notranslate nohighlight">\(G\)</span> with respect to the center is included in the
+center correction.</p>
+<p>With <em>AdjustShape</em>, the shape of each peak whose intensity (fitted with its
+stored shape) is at least <em>AdjustShapeMinSignalToNoise</em> standard deviations
+is refined too: the likelihood is maximized over the covariance of a
+normalized Gaussian (and with <em>AdjustCenter</em> its center) by damped
+Gauss-Newton steps, each kept only if it increases the likelihood, with each
+principal standard deviation kept within a factor <em>MaxShapeChange</em> of the
+stored shape’s (in the stored shape’s own frame). With normalization the
+expected counts depend on the shape through <span class="math notranslate nohighlight">\(G\)</span>, whose gradient with
+respect to the inverse covariance is
+<span class="math notranslate nohighlight">\(-\tfrac{1}{2} q \sum_p \Omega_p \int (k\mathbf{u}_p - \mathbf{c})
+(k\mathbf{u}_p - \mathbf{c})^T g\,d\Phi_p\)</span>, also evaluated exactly, so the
+refined shape is that of the intensity rather than of the counts, which the
+exposure distorts. The refined shape is written to the output peak, with its
+background radii scaled with it, and the uncertainty of a peak with a refined
+shape includes that of its shape. Weaker peaks keep their stored shape, as
+does a peak whose refined intensity, with that larger uncertainty, falls
+below <em>AdjustShapeMinSignalToNoise</em>. With <em>AdjustCenter</em> too, the center is
+refined only together with the shape, so a peak that keeps its stored shape
+also keeps its stored center. The refined center may move up to
+<em>MaxCenterShift</em> standard deviations of the stored shape (in its own frame)
+from the stored center, as a predicted position can be several standard
+deviations off along a narrow axis, e.g. from an imperfect calibration. Such
+a peak is out of reach of the local Gauss-Newton steps, and looks weaker at
+its stored center than it is, so the fit, and the significance test, start
+from the mode of the counts smoothed by the stored shape (found by mean
+shift, first with a kernel twice as wide) if the peak is more significant
+there.</p>
+<p>With <em>AdjustShape</em> and normalization, the input intensities of the peaks, if
+any are positive, say how strong each peak is expected to be, e.g. the
+squared structure factors set by <a class="reference internal" href="PredictPeaks-v1.html#algm-predictpeaks"><span class="std std-ref">PredictPeaks v1</span></a> with
+<em>CalculateStructureFactors</em>. They are scaled by the median ratio of the
+intensities of the strong peaks, fitted with their stored shapes, to their
+input intensities, and the signal to noise expected of each peak is that of
+a Gaussian of its stored shape and expected intensity on the fitted
+background, from the Fisher information of the fit with the exposure at the
+peak. How far its shape and center may move is scaled by
+<span class="math notranslate nohighlight">\(w = \log(\mathrm{S/N} / 3) / \log 10\)</span>, clipped to between 0 and 1: each
+principal standard deviation within a factor
+<span class="math notranslate nohighlight">\(1 + w\,(\mathit{MaxShapeChange} - 1)\)</span> of the stored shape’s, and the
+center within <span class="math notranslate nohighlight">\(w\,\mathit{MaxCenterShift}\)</span> standard deviations. A peak
+expected to have a signal to noise below 3, such as a satellite or a
+systematic absence with no input intensity, or a weak reflection that
+contamination (e.g. from the sample environment) makes look strong, keeps
+its stored shape and center, and the intensity of its fit with them. Only
+the shapes depend on the input intensities; the intensities are always
+fitted from the events. If no input intensity is positive, or fewer than
+three peaks are strong enough to scale them, they are not used.</p>
+<p>The events in the fit region are those nearest to the peak in reciprocal
+space, so <em>RegionRadius</em> should be less than half the shortest distance
+between peaks for the fit region to be the sphere assumed above. The
+uncertainty of the vanadium is not propagated.</p>
+<p><em>OutputDiagnosticsWorkspace</em> gives one row per peak, with the counts and
+normalization in the peak ellipsoid (<em>CountsPeak</em>, <em>NormPeak</em>) and the
+background shell (<em>CountsShell</em>, <em>NormShell</em>), the number of pixels whose
+lines cross the peak ellipsoid (<em>NumPixels</em>), and whether any pixel’s line
+through the ellipsoids lies partly outside its momentum range
+(<em>ClippedByMomentumRange</em>) or any masked detector’s line crosses them
+(<em>MaskedDetectors</em>), which flag peaks whose count mode intensities may be
+biased, whether the peak’s shape was refined (<em>ShapeAdjusted</em>), and the
+time spent integrating it (<em>FitSeconds</em>). A summary of the time spent
+gathering events, setting up the normalization and integrating the peaks
+is logged. With <em>ProfileFit</em>, <em>CountsPeak</em> is the summed event weight in the
+fit region, <em>CountsShell</em> the fitted background counts, <em>NormPeak</em> the
+expected counts per unit intensity of the fitted peak (so that
+<span class="math notranslate nohighlight">\(I \cdot \mathit{NormPeak} + \mathit{CountsShell}\)</span> is the expected
+count in the fit region), <em>NormShell</em> the normalization of the fit region,
+and the pixel count and flags refer to the fit region.</p>
+<p>The normalization is for a single time-of-flight run; monochromatic data,
+several runs at once, symmetry-equivalent merging and sloped backgrounds
+are not supported.</p>
 </section>
 </section>
 <section id="usage">
@@ -1577,12 +1761,61 @@ the peak’s stored position.</p>
 <span class="linenos">7</span>                      <span class="n">RegionRadius</span><span class="o">=</span><span class="s1">'0.25'</span><span class="p">,</span> <span class="n">OutputWorkspace</span><span class="o">=</span><span class="s1">'TOPAZ_3132_peaks_reintegrated'</span><span class="p">)</span>
 </pre></div>
 </div>
+<p><strong>Example - normalizing by flux and solid angle:</strong></p>
+<p>Normally the solid angle and flux come from a vanadium run, as for
+<a class="reference internal" href="MDNorm-v1.html#algm-mdnorm"><span class="std std-ref">MDNorm v1</span></a>. To keep this example small, a uniform solid angle and a
+flat flux stand in for them.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">ws</span> <span class="o">=</span> <span class="n">Load</span><span class="p">(</span><span class="n">Filename</span><span class="o">=</span><span class="s1">'TOPAZ_36079_crop.nxs'</span><span class="p">,</span> <span class="n">FilterByTofMin</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">FilterByTofMax</span><span class="o">=</span><span class="mi">16666</span><span class="p">)</span>
+<span class="n">LoadInstrument</span><span class="p">(</span><span class="n">Workspace</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">InstrumentName</span><span class="o">=</span><span class="s1">'TOPAZ'</span><span class="p">,</span> <span class="n">RewriteSpectraMap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">LoadIsawDetCal</span><span class="p">(</span><span class="n">InputWorkspace</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">Filename</span><span class="o">=</span><span class="s1">'TOPAZ_2020A.DetCal'</span><span class="p">)</span>
+
+<span class="c1"># Bragg peaks from a known UB, with shapes from IntegrateEllipsoids</span>
+<span class="n">UB</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.15468228</span><span class="p">,</span> <span class="mf">0.10908475</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.14428671</span><span class="p">],</span>
+               <span class="p">[</span><span class="o">-</span><span class="mf">0.08922105</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.08617147</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.22976459</span><span class="p">],</span>
+               <span class="p">[</span><span class="o">-</span><span class="mf">0.05616441</span><span class="p">,</span> <span class="mf">0.12536522</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.03238277</span><span class="p">]])</span>
+<span class="n">peaks</span> <span class="o">=</span> <span class="n">CreatePeaksWorkspace</span><span class="p">(</span><span class="n">InstrumentWorkspace</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">NumberOfPeaks</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">SetUB</span><span class="p">(</span><span class="n">peaks</span><span class="p">,</span> <span class="n">UB</span><span class="o">=</span><span class="n">UB</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">hkl</span> <span class="ow">in</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">]]:</span>
+    <span class="n">AddPeakHKL</span><span class="p">(</span><span class="n">peaks</span><span class="p">,</span> <span class="n">hkl</span><span class="p">)</span>
+<span class="n">peaks</span> <span class="o">=</span> <span class="n">IntegrateEllipsoids</span><span class="p">(</span><span class="n">InputWorkspace</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">PeaksWorkspace</span><span class="o">=</span><span class="n">peaks</span><span class="p">,</span> <span class="n">RegionRadius</span><span class="o">=</span><span class="mf">0.055</span><span class="p">,</span>
+                            <span class="n">SpecifySize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">PeakSize</span><span class="o">=</span><span class="mf">0.0425</span><span class="p">,</span> <span class="n">BackgroundInnerSize</span><span class="o">=</span><span class="mf">0.043</span><span class="p">,</span>
+                            <span class="n">BackgroundOuterSize</span><span class="o">=</span><span class="mf">0.055</span><span class="p">)</span>
+
+<span class="c1"># crop to a momentum band, recorded in the MDNorm_low and MDNorm_high logs</span>
+<span class="n">ws</span> <span class="o">=</span> <span class="n">ConvertUnits</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span> <span class="n">Target</span><span class="o">=</span><span class="s1">'Momentum'</span><span class="p">)</span>
+<span class="n">ws</span> <span class="o">=</span> <span class="n">CropWorkspaceForMDNorm</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span> <span class="n">XMin</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">XMax</span><span class="o">=</span><span class="mf">12.5</span><span class="p">)</span>
+
+<span class="c1"># a uniform solid angle for every detector, and a flat integrated flux</span>
+<span class="n">solid_angle</span> <span class="o">=</span> <span class="n">Rebin</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span> <span class="n">Params</span><span class="o">=</span><span class="s1">'1.8,10.7,12.5'</span><span class="p">,</span> <span class="n">PreserveEvents</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">solid_angle</span><span class="o">.</span><span class="n">getNumberHistograms</span><span class="p">()):</span>
+    <span class="n">solid_angle</span><span class="o">.</span><span class="n">setY</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">summed</span> <span class="o">=</span> <span class="n">SumSpectra</span><span class="p">(</span><span class="n">ws</span><span class="p">)</span>
+<span class="n">spectrum</span> <span class="o">=</span> <span class="n">Rebin</span><span class="p">(</span><span class="n">summed</span><span class="p">,</span> <span class="n">Params</span><span class="o">=</span><span class="s1">'1.8,0.01,12.5'</span><span class="p">,</span> <span class="n">PreserveEvents</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">spectrum</span><span class="o">.</span><span class="n">setY</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">spectrum</span><span class="o">.</span><span class="n">blocksize</span><span class="p">()))</span>
+<span class="n">flux</span> <span class="o">=</span> <span class="n">IntegrateFlux</span><span class="p">(</span><span class="n">spectrum</span><span class="p">)</span>
+
+<span class="n">normalized</span><span class="p">,</span> <span class="n">diagnostics</span> <span class="o">=</span> <span class="n">IntegratePeaksShapeMD</span><span class="p">(</span><span class="n">InputWorkspace</span><span class="o">=</span><span class="n">ws</span><span class="p">,</span> <span class="n">PeaksWorkspace</span><span class="o">=</span><span class="n">peaks</span><span class="p">,</span> <span class="n">RegionRadius</span><span class="o">=</span><span class="mf">0.055</span><span class="p">,</span>
+                                                <span class="n">SolidAngleWorkspace</span><span class="o">=</span><span class="n">solid_angle</span><span class="p">,</span> <span class="n">FluxWorkspace</span><span class="o">=</span><span class="n">flux</span><span class="p">,</span>
+                                                <span class="n">OutputDiagnosticsWorkspace</span><span class="o">=</span><span class="s1">'diagnostics'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Integrated </span><span class="si">{}</span><span class="s1"> peaks'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">normalized</span><span class="o">.</span><span class="n">getNumberPeaks</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Every peak covered by detector pixels: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">diagnostics</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s1">'NumPixels'</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Any partly covered: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s1">'ClippedByMomentumRange'</span><span class="p">))))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Integrated 4 peaks
+Every peak covered by detector pixels: True
+Any partly covered: False
+</pre></div>
+</div>
 <p><strong>Categories</strong>: <a class="reference external" href="categories/AlgorithmIndex.html">AlgorithmIndex</a> | <a class="reference external" href="categories/Crystal/Integration.html">Crystal\Integration</a></p>
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/MDAlgorithms/inc/MantidMDAlgorithms/IntegratePeaksShapeMD.h">IntegratePeaksShapeMD.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/MDAlgorithms/src/IntegratePeaksShapeMD.cpp">IntegratePeaksShapeMD.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/MDAlgorithms/inc/MantidMDAlgorithms/IntegratePeaksShapeMD.h">IntegratePeaksShapeMD.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/MDAlgorithms/src/IntegratePeaksShapeMD.cpp">IntegratePeaksShapeMD.cpp</a></p>
 </section>
 </section>
 
@@ -1640,6 +1873,7 @@ the peak’s stored position.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-method">Integration method</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flux-and-solid-angle-normalization">Flux and solid angle normalization</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage</a></li>

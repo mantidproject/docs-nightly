@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>CylinderAbsorption v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>CylinderAbsorption v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1219,6 +1219,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1576,6 +1577,10 @@ set using <a class="reference internal" href="SetSample-v1.html#algm-setsample">
 <a class="reference internal" href="../api/python/mantid/geometry/Instrument.html#mantid.geometry.Instrument" title="mantid.geometry.Instrument"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Instrument</span></code></a> associated with the workspace must be fully
 defined because detector, source &amp; sample position are needed.</p>
 </section>
+<section id="sample-orientation">
+<h3>Sample Orientation<a class="headerlink" href="#sample-orientation" title="Link to this heading">#</a></h3>
+<p>When neither <code class="docutils literal notranslate"><span class="pre">CylinderSampleHeight</span></code> nor <code class="docutils literal notranslate"><span class="pre">CylinderSampleRadius</span></code> is given, the sample shape is used where the run’s goniometer, for example from <a class="reference internal" href="SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>, puts it, unless it already carries that rotation, for example from <a class="reference internal" href="CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a>. A sample in a container or sample environment is used as defined, with a warning, because the environment is not currently rotated by the goniometer. When either property is given, the cylinder is built along <code class="docutils literal notranslate"><span class="pre">CylinderAxis</span></code> and the goniometer is not applied.</p>
+</section>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
@@ -1641,8 +1646,8 @@ Neutrons in Concentric Cylinders</em>, Nuclear Instruments and Methods <strong>1
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Algorithms/inc/MantidAlgorithms/CylinderAbsorption.h">CylinderAbsorption.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/Algorithms/src/CylinderAbsorption.cpp">CylinderAbsorption.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/inc/MantidAlgorithms/CylinderAbsorption.h">CylinderAbsorption.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/src/CylinderAbsorption.cpp">CylinderAbsorption.cpp</a></p>
 </section>
 </section>
 
@@ -1701,6 +1706,7 @@ Neutrons in Concentric Cylinders</em>, Nuclear Instruments and Methods <strong>1
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assumptions">Assumptions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restrictions-on-the-input-workspace">Restrictions on the input workspace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-orientation">Sample Orientation</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>

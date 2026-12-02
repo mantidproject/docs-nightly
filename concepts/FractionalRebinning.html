@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fractional Rebinning (RebinnedOutput Workspaces) &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Fractional Rebinning (RebinnedOutput Workspaces) &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -353,6 +353,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -468,7 +469,7 @@ and it performs a coordinate transformation (from scattering angle theta to mome
 (fractional) rebinning in the new coordinate system.</p>
 <p>The fractional rebinning is not unique to this technique, as it could be applied even if there was no coordinate transformation
 (this is what Rebin2D does). However, while in Rebin2D the input and output grid lines are parallel to each other (no coordinate transformation),
-the input and output grid lines for <em>NormalisedPolygon</em> are <strong>not</strong> parallel, resulting in parallelpiped output bins.
+the input and output grid lines for <em>NormalisedPolygon</em> are <strong>not</strong> parallel, resulting in parallelepiped output bins.
 The algorithm constructs the polygon using the boundaries of the input bin and transforming that polygon
 into the output coordinates. In the output coordinates, we look for the intersections
 between the transformed input bin and the output bin:</p>
@@ -493,7 +494,7 @@ weights with intersecting input areas:</p>
 \[F^{\mathrm{new}} = \sum_i F_i\]</div>
 <p>The output data will be a workspace with type: <strong>RebinnedOutput</strong>, which means that
 it is a <strong>Workspace2D</strong> with the information of the weigthts on the bins.
-To see why this is needed, consider the case where another rebin is perfomed after the
+To see why this is needed, consider the case where another rebin is performed after the
 previous rebinning. This time the output bin sits on a larger grid:</p>
 <figure class="align-center">
 <img alt="../_images/RebinnedOutputStep2.png" src="../_images/RebinnedOutputStep2.png" />
@@ -513,7 +514,7 @@ signal and error.</p>
 and normal Rebinning lies in the storage of the fractional weights relative to the original data.</p>
 <p><strong>RebinnedOutput</strong> workspaces have the fractional weight resulting from previous rebins stored
 for each input bin. When <a class="reference internal" href="../algorithms/Rebin2D-v1.html#algm-rebin2d"><span class="std std-ref">Rebin2D v1</span></a> is called on RebinnedOutput workspaces, the argument
-<em>UseFractionalArea</em> is always automatically turned on, to ensure the weight fractions are always propagated accross
+<em>UseFractionalArea</em> is always automatically turned on, to ensure the weight fractions are always propagated across
 several rebins and that the best possible signal and error estimates are achieved.</p>
 <p>When <a class="reference internal" href="../algorithms/Rebin2D-v1.html#algm-rebin2d"><span class="std std-ref">Rebin2D v1</span></a> is called on a <strong>Workspace2D</strong> workspace, by default the argument
 <em>UseFractionalArea</em> is set to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and no fractional weights relative to the original bins are used.
@@ -563,7 +564,7 @@ axis.</p>
 sum of the counts in the bins within the Integration range:</p>
 <div class="math notranslate nohighlight">
 \[I = \left. \sum_i Y_i \right.\]</div>
-<p>In the case of <strong>RebinnedOutput</strong>, we take into the accout the fractional area weights <span class="math notranslate nohighlight">\(F_i\)</span>:</p>
+<p>In the case of <strong>RebinnedOutput</strong>, we take into the account the fractional area weights <span class="math notranslate nohighlight">\(F_i\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[I = \left. \sum_i Y_i F_i \middle/ \left(\frac{1}{n} \sum_i F_i \right) \right.\]</div>
 <p>where <span class="math notranslate nohighlight">\(Y_i\)</span> and <span class="math notranslate nohighlight">\(F_i\)</span> are the values and fractions for the <span class="math notranslate nohighlight">\(i^{\mathrm{th}}\)</span>

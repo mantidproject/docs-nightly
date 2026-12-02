@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Listening on Kafka Live Streams &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Listening on Kafka Live Streams &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/KafkaLiveStreams';</script>
@@ -351,6 +351,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -446,7 +447,7 @@
 <section id="kafka-listeners">
 <h2>Kafka Listeners<a class="headerlink" href="#kafka-listeners" title="Link to this heading">#</a></h2>
 <p>The basic use of all listeners in Mantid is described in the documentation for <a class="reference internal" href="../algorithms/StartLiveData-v1.html#algm-startlivedata"><span class="std std-ref">StartLiveData</span></a>. Mantid provides two listener types for live streaming
-data using the Apache Kafka distributed streaming plaform. These listeners are used within the <a class="reference internal" href="../algorithms/StartLiveData-v1.html#algm-startlivedata"><span class="std std-ref">StartLiveData</span></a> algorithm internally. They cannot be invoked separately.</p>
+data using the Apache Kafka distributed streaming platform. These listeners are used within the <a class="reference internal" href="../algorithms/StartLiveData-v1.html#algm-startlivedata"><span class="std std-ref">StartLiveData</span></a> algorithm internally. They cannot be invoked separately.</p>
 <section id="kafkaeventlistener">
 <h3>KafkaEventListener<a class="headerlink" href="#kafkaeventlistener" title="Link to this heading">#</a></h3>
 <p>This listener is used for streaming live event data. Without using pre or post processing, this results in the creation of an <a class="reference internal" href="../api/python/mantid/dataobjects/EventWorkspace.html#mantid.dataobjects.EventWorkspace" title="mantid.dataobjects.EventWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EventWorkspace</span></code></a>. The listener address in <cite>StartLiveData</cite> should be set to the address of the kafka
@@ -463,7 +464,7 @@ broker from which data will be streamed. The Kafka topic names for sample enviro
 <section id="kafkahistolistener">
 <h3>KafkaHistoListener<a class="headerlink" href="#kafkahistolistener" title="Link to this heading">#</a></h3>
 <p>This listener is used for streaming histogram data. This will result in the creation of a <a class="reference internal" href="../api/python/mantid/dataobjects/Workspace2D.html#mantid.dataobjects.Workspace2D" title="mantid.dataobjects.Workspace2D"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Workspace2D</span></code></a>. As with the <cite>KafkaEventListener</cite>, the listener address in <cite>StartLiveData</cite> should be set to the address of the kafka
-broker. Please note that for this type of listener, events are accumulated for the instrument before streaming. Every new packet contains the historical accumulation of events so there is no neeed to manually keep track of
+broker. Please note that for this type of listener, events are accumulated for the instrument before streaming. Every new packet contains the historical accumulation of events so there is no need to manually keep track of
 this by summing events. This will produce incorrect information. Topic names for sample environment, run info etc are all standardized, pre-configured and offset against the instrument name which is set by the
 <a class="reference internal" href="../algorithms/StartLiveData-v1.html#algm-startlivedata"><span class="std std-ref">StartLiveData</span></a> <em>Instrument</em> field.</p>
 <p>This following python script shows how this listener is used:</p>

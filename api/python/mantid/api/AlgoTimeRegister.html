@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>AlgoTimeRegister &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>AlgoTimeRegister &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../../../../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/python/mantid/api/AlgoTimeRegister';</script>
@@ -374,6 +374,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../kernel/StringTimeSeriesProperty.html">StringTimeSeriesProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/TimeSeriesProperty.html">TimeSeriesProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/TimeSeriesPropertyStatistics.html">TimeSeriesPropertyStatistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../kernel/UInt32ArrayProperty.html">UInt32ArrayProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/UIntPropertyWithValue.html">UIntPropertyWithValue</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/ULongLongPropertyWithValue.html">ULongLongPropertyWithValue</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../kernel/ULongPropertyWithValue.html">ULongPropertyWithValue</a></li>
@@ -556,6 +557,7 @@
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../plots/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mantid.plots</span></code></a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mantid.utils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../utils/logging.html">log_to_python</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../utils/reflectometry.html">Reflectometry Utilities</a></li>
 </ul>
 </details></li>
@@ -664,7 +666,7 @@
 
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
-<p>In the beggining of the script, initialize <code class="xref py py-obj docutils literal notranslate"><span class="pre">AlgoTimeRegister</span></code> to start the clock (START_POINT).
+<p>In the beginning of the script, initialize <code class="xref py py-obj docutils literal notranslate"><span class="pre">AlgoTimeRegister</span></code> to start the clock (START_POINT).
 Then use python <cite>time</cite> (time.time_ns()) to measure time (start_time and end_time in nanoseconds) and a function (name).
 Afterwards, call <code class="xref py py-obj docutils literal notranslate"><span class="pre">addTime()</span></code> to store
 them in the <cite>performancelog.filename</cite> log file when <cite>performancelog.write</cite> is activated (defined at <cite>Mantid.user.properties</cite> file)
@@ -699,7 +701,7 @@ ThreadID=124522639565888, AlgorithmName=demo_function, StartTime=144539, EndTime
 </div>
 <p><strong>Example 2 - Use AlgoTimeRegister to measure time - overwrite the performance.log file:</strong>
 The performance configuration can be overwritten in the script, by defining a custom <cite>performancelog.filename</cite>
-and calling evertyhing within the <cite>amend_config</cite> with block.</p>
+and calling everything within the <cite>amend_config</cite> with block.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#define `performancelog.filenamer` filepath for ta particular script
 performance_config = {"performancelog.write": "On", "performancelog.filename": &lt;custom filepath&gt;}
 with amend_config(**performance_config):
@@ -731,7 +733,7 @@ ThreadID=139238466401344, AlgorithmName=demo_function, StartTime=144981, EndTime
 <p><strong>Example 3 - Use AlgoTimeRegister to measure time - initialization omitted:</strong>
 The <code class="xref py py-obj docutils literal notranslate"><span class="pre">AlgoTimeRegister</span></code> initialization can be omitted,
 if a Mantid algorithm is the first command in the script and the time before this is not needed.
-In any other case, initialization should be specified very eary on, in the script.</p>
+In any other case, initialization should be specified very early on, in the script.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># use python time module to measure time in nanoseconds</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 

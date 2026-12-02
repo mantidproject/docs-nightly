@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Texture Analysis Theory &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Texture Analysis Theory &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -353,6 +353,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -644,7 +645,7 @@ If the sample is not so straightforwardly positioned in the reference state, som
 <p>From here, the transformation to each run’s sample orientation is exactly the same as the transformation defined by the moving the goniometer from its home state for that run.
 On ENGINX, there are two main goniometers used - the Eulerian Cradle and the Cybaman. Extracting the state transformations for these two goniometers
 setups is done with different approaches, but should provide coverage for a broad range of additional setups.</p>
-<p>The general procedure for transfering these pieces of information onto the relevant workspaces is as follows. First define a “Reference Workspace” upon which the initial
+<p>The general procedure for transferring these pieces of information onto the relevant workspaces is as follows. First define a “Reference Workspace” upon which the initial
 sample shape and orientation can be saved (along with any information on material which might be used for absorption correction). Next, load in all the run workspaces
 corresponding to this experiment. Load an orientation file to set the goniometer transformation on the individual workspaces. Finally, copy the sample definition across from the
 reference workspace to each of the run workspaces.</p>
@@ -732,7 +733,7 @@ the transformation matrices from SscansS2 reference frame into mantid. In princi
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="c1"># script to covert a file with flattened matrices that have been generated in sscanss (and</span>
+<span class="c1"># script to convert a file with flattened matrices that have been generated in sscanss (and</span>
 <span class="c1"># thus us in the sscanss reference frame where beam = X, detector = Y, roof = Z) into a</span>
 <span class="c1"># matrix that is in the mantid reference frame</span>
 
@@ -1035,7 +1036,7 @@ Additionally to fitting the peak, the table will also contain a numerical integr
 <span class="c1"># otherwise set root directory here:</span>
 <span class="n">root_dir</span> <span class="o">=</span> <span class="sa">fr</span><span class="s2">"path\to\User\</span><span class="si">{</span><span class="n">exp_name</span><span class="si">}</span><span class="s2">"</span>
 
-<span class="c1"># Next the folder contraining the workspaces you want to fit</span>
+<span class="c1"># Next the folder containing the workspaces you want to fit</span>
 <span class="n">file_folder</span> <span class="o">=</span> <span class="s2">"Focus"</span>
 <span class="c1"># These are likely within a sub-folder specified by the detector grouping</span>
 <span class="n">GROUP</span> <span class="o">=</span> <span class="n">get_instr_config</span><span class="p">(</span><span class="n">instr</span><span class="p">)</span><span class="o">.</span><span class="n">group</span>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ReflectometryISISLoadAndProcess v1 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>ReflectometryISISLoadAndProcess v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms/ReflectometryISISLoadAndProcess-v1';</script>
@@ -1217,6 +1217,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1822,37 +1823,43 @@
 <td></td>
 <td><p>A list of wavelength output workspaces. Only used when slicing a group workspace.</p></td>
 </tr>
-<tr class="row-even"><td><p>FloodCorrection</p></td>
+<tr class="row-even"><td><p>UsingMultiOutputs</p></td>
+<td><p>Output</p></td>
+<td><p>boolean</p></td>
+<td></td>
+<td><p>If the outputs were stored in the multi output properties.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FloodCorrection</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td><p>Workspace</p></td>
 <td><p>The way to apply flood correction: Workspace - use FloodWorkspace property to get the flood workspace, ParameterFile - use parameters in the parameter file to construct and apply flood correction workspace. Allowed values: [‘Workspace’, ‘ParameterFile’, ‘None’]</p></td>
 </tr>
-<tr class="row-odd"><td><p>FloodWorkspace</p></td>
+<tr class="row-even"><td><p>FloodWorkspace</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>A flood workspace or filename to apply. If empty and FloodCorrection is ‘Workspace’ then no correction is applied.</p></td>
 </tr>
-<tr class="row-even"><td><p>PolarizationAnalysis</p></td>
+<tr class="row-odd"><td><p>PolarizationAnalysis</p></td>
 <td><p>Input</p></td>
 <td><p>boolean</p></td>
 <td><p>False</p></td>
 <td><p>Apply polarization corrections</p></td>
 </tr>
-<tr class="row-odd"><td><p>PolarizationEfficiencies</p></td>
+<tr class="row-even"><td><p>PolarizationEfficiencies</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>A workspace or file name containing the polarization efficiency factors for either the Wildes or Fredrikze correction methods.</p></td>
 </tr>
-<tr class="row-even"><td><p>PolarizationCorrectionInputSpinStateOrder</p></td>
+<tr class="row-odd"><td><p>PolarizationCorrectionInputSpinStateOrder</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
 <td><p>The order of spin states in the input workspace group. For Wildes corrections this is the flipper configuration, e.g. ‘00,01,10,11’ or ‘0,1’. For Fredrikze corrections this is the input spin state order, e.g. ‘pa,ap,pp,aa’ or ‘p,a’. If left empty, the correction default from the parameter file or child algorithm is used.</p></td>
 </tr>
-<tr class="row-odd"><td><p>FredrikzePolarizationSpinStateOrder</p></td>
+<tr class="row-even"><td><p>FredrikzePolarizationSpinStateOrder</p></td>
 <td><p>Input</p></td>
 <td><p>string</p></td>
 <td></td>
@@ -1877,18 +1884,15 @@
 <li><p>Clean up the TOF workspaces into a group.</p></li>
 </ul>
 <p>Input runs and transmission runs are loaded if required, or existing workspaces are used if they are already loaded. When runs are loaded, they are named based on the run number with a <code class="docutils literal notranslate"><span class="pre">TOF_</span></code> or <code class="docutils literal notranslate"><span class="pre">TRANS_</span></code> prefix. To determine whether workspaces are already loaded, workspace names are matched based on the run number with or without this prefix. Other naming formats are not considered to match.</p>
-<p>If a value is provided for the <code class="docutils literal notranslate"><span class="pre">CalibrationFile</span></code> property, input runs are summed before the resulting workspace is calibrated using <a class="reference internal" href="ReflectometryISISCalibration-v1.html#algm-reflectometryisiscalibration"><span class="std std-ref">ReflectometryISISCalibration v1</span></a>. Existing workspaces carrying a matching <code class="docutils literal notranslate"><span class="pre">reflectometry_calibration_file</span></code> run log can be reused when their geometry has not already received angle correction (see below).</p>
+<p>If a value is provided for the <code class="docutils literal notranslate"><span class="pre">CalibrationFile</span></code> property, input runs are summed before the resulting workspace is calibrated using <a class="reference internal" href="ReflectometryISISCalibration-v1.html#algm-reflectometryisiscalibration"><span class="std std-ref">ReflectometryISISCalibration v1</span></a>. Cached inputs remain unmodified; calibration and detector corrections are applied to a working copy or the summed workspace. Changing calibration settings does not require reloading the input data.</p>
 <p>If a calibration file is provided for POLREF data, a specific POLREF calibration workflow is invoked via <a class="reference internal" href="ReflectometryISISCalibration-v1.html#algm-reflectometryisiscalibration"><span class="std std-ref">ReflectometryISISCalibration v1</span></a>. In this case, <code class="docutils literal notranslate"><span class="pre">CorrectDetectors</span></code> must be set to <code class="docutils literal notranslate"><span class="pre">False</span></code> as the detector position correction is applied as part of the calibration workflow. For this workflow, the experiment angle is taken from <code class="docutils literal notranslate"><span class="pre">ThetaIn</span></code> or, when <code class="docutils literal notranslate"><span class="pre">ThetaIn</span></code> is not supplied, from the run log selected by <code class="docutils literal notranslate"><span class="pre">ThetaLogName</span></code>. At least one of <code class="docutils literal notranslate"><span class="pre">NominalSpecularPixelSpectrumNo</span></code> and <code class="docutils literal notranslate"><span class="pre">ActualSpecularPixelSpectrumNo</span></code> must be supplied (can be fractional):</p>
-<blockquote>
-<div><p>(<code class="docutils literal notranslate"><span class="pre">reflectometry_adjusted_theta</span></code> log). The geometry of these workspaces depends on an earlier experiment angle and fitted specular position.</p>
-</div></blockquote>
 <ul class="simple">
 <li><p>If both <code class="docutils literal notranslate"><span class="pre">NominalSpecularPixelSpectrumNo</span></code> and <code class="docutils literal notranslate"><span class="pre">ActualSpecularPixelSpectrumNo</span></code> are supplied, the experiment angle is corrected by the difference between their angular positions.</p></li>
 <li><p>If only <code class="docutils literal notranslate"><span class="pre">NominalSpecularPixelSpectrumNo</span></code> is supplied the actual specular pixel is obtained by fitting the specular peak on the summed sample workspace, then the experiment angle is corrected by the difference between actual and nominal angular positions.</p></li>
 <li><p>If only <code class="docutils literal notranslate"><span class="pre">ActualSpecularPixelSpectrumNo</span></code> is supplied the nominal pixel is set to equal this supplied value, making angle correction redundant.</p></li>
 </ul>
 <p>The corrected experiment angle is used both for detector calibration and reduction. Transmission workspaces are aligned at zero experiment angle using the nominal pixel.</p>
-<p>If angle correction is applied, a <code class="docutils literal notranslate"><span class="pre">reflectometry_adjusted_theta</span></code> log is added to the workspace. These workspaces cannot be reused in further reductions as post-correction the geometry of these workspaces depends on a specific experiment angle and fitted specular position.</p>
+<p>If angle correction is applied, a <code class="docutils literal notranslate"><span class="pre">reflectometry_adjusted_theta</span></code> log is added to the working workspace and the reduced outputs. Subsequent reductions reuse the unchanged cached inputs.</p>
 <p>If time slicing is enabled, the input run must be an event workspace and have monitors loaded; otherwise, it must be a histogram workspace. If the workspace already exists but is the incorrect type or is missing monitors, it will be reloaded.</p>
 <p>Input runs can be combined before reduction by supplying a comma-separated list of run numbers. They will be summed using the <a class="reference internal" href="MergeRuns-v1.html#algm-mergeruns"><span class="std std-ref">MergeRuns v1</span></a> algorithm. Similarly, multiple input workspaces for the first and/or second transmission inputs can be summed prior to reduction.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">SubtractBackground</span></code> is true, then background subtraction will be performed using the <a class="reference internal" href="ReflectometryBackgroundSubtraction-v1.html#algm-reflectometrybackgroundsubtraction"><span class="std std-ref">ReflectometryBackgroundSubtraction v1</span></a> algorithm. There are various options for specifying how the subtraction should be done.</p>
@@ -1897,7 +1901,7 @@
 <p>When the input is a workspace group, <code class="docutils literal notranslate"><span class="pre">ROIDetectorIDs</span></code> can be used if every member contains a compatible single
 two-dimensional rectangular detector. Bank summing is applied independently to every group member while preserving
 the group order, including when polarization analysis is enabled.</p>
-<p>Finally, the TOF workspaces are cleaned up by grouping them into a workspace group named <code class="docutils literal notranslate"><span class="pre">TOF</span></code>. If a group by this name already exists then they will be added to that group.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">GroupTOFWorkspaces</span></code> is enabled, cached input workspaces and event monitors are grouped in <code class="docutils literal notranslate"><span class="pre">TOF</span></code>, while processed sample inputs, slices and bank-summed outputs are grouped in <code class="docutils literal notranslate"><span class="pre">TOF_processed</span></code>. With <code class="docutils literal notranslate"><span class="pre">HideInputWorkspaces</span></code> enabled, these groups are named <code class="docutils literal notranslate"><span class="pre">__TOF</span></code> and <code class="docutils literal notranslate"><span class="pre">__TOF_processed</span></code>. Members are added to existing groups in input order, and redundant group containers are removed. Cached period members remain reusable without their original group container.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
@@ -1916,7 +1920,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </pre></div>
 </div>
 <p>Output:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460', 'IvsQ_binned_13460', 'TOF', 'TOF_13460']
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460', 'IvsQ_binned_13460', 'IvsQ_binned_13460_processed_tof', 'TOF', 'TOF_13460', 'TOF_processed']
 </pre></div>
 </div>
 <p><strong>Example: Sum multiple input runs</strong></p>
@@ -1927,7 +1931,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </pre></div>
 </div>
 <p>Output:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460+13462', 'IvsQ_binned_13460+13462', 'TOF', 'TOF_13460', 'TOF_13460+13462', 'TOF_13462']
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460+13462', 'IvsQ_binned_13460+13462', 'IvsQ_binned_13460+13462_processed_tof', 'TOF', 'TOF_13460', 'TOF_13462', 'TOF_processed']
 </pre></div>
 </div>
 <p><strong>Example: Sum multiple transmission runs into a single input</strong></p>
@@ -1938,7 +1942,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </pre></div>
 </div>
 <p>Output:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460', 'IvsQ_binned_13460', 'TOF', 'TOF_13460', 'TRANS_13463', 'TRANS_13463+13464', 'TRANS_13464', 'TRANS_LAM_13463+13464']
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460', 'IvsQ_binned_13460', 'IvsQ_binned_13460_processed_tof', 'TOF', 'TOF_13460', 'TOF_processed', 'TRANS_13463', 'TRANS_13464', 'TRANS_LAM_13463+13464']
 </pre></div>
 </div>
 <p><strong>Example: Two separate transmission run inputs</strong></p>
@@ -1950,7 +1954,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </pre></div>
 </div>
 <p>Output:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460', 'IvsQ_binned_13460', 'TOF', 'TOF_13460', 'TRANS_13463', 'TRANS_13464', 'TRANS_LAM_13463_13464']
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsQ_13460', 'IvsQ_binned_13460', 'IvsQ_binned_13460_processed_tof', 'TOF', 'TOF_13460', 'TOF_processed', 'TRANS_13463', 'TRANS_13464', 'TRANS_LAM_13463_13464']
 </pre></div>
 </div>
 <p><strong>Example: Slice input run</strong></p>
@@ -1961,7 +1965,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </pre></div>
 </div>
 <p>Output:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsLam_38415', 'IvsLam_38415_sliced_0_210', 'IvsLam_38415_sliced_210_420', 'IvsLam_38415_sliced_420_610', 'IvsQ_38415', 'IvsQ_38415_sliced_0_210', 'IvsQ_38415_sliced_210_420', 'IvsQ_38415_sliced_420_610', 'IvsQ_binned_38415', 'IvsQ_binned_38415_sliced_0_210', 'IvsQ_binned_38415_sliced_210_420', 'IvsQ_binned_38415_sliced_420_610', 'TOF', 'TOF_38415', 'TOF_38415_monitors', 'TOF_38415_sliced', 'TOF_38415_sliced_0_210', 'TOF_38415_sliced_210_420', 'TOF_38415_sliced_420_610']
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Workspaces in the ADS after reduction: ['IvsLam_38415', 'IvsLam_38415_sliced_0_210', 'IvsLam_38415_sliced_210_420', 'IvsLam_38415_sliced_420_610', 'IvsQ_38415', 'IvsQ_38415_sliced_0_210', 'IvsQ_38415_sliced_210_420', 'IvsQ_38415_sliced_420_610', 'IvsQ_binned_38415', 'IvsQ_binned_38415_processed_tof', 'IvsQ_binned_38415_sliced_0_210', 'IvsQ_binned_38415_sliced_210_420', 'IvsQ_binned_38415_sliced_420_610', 'TOF', 'TOF_38415', 'TOF_38415_monitors', 'TOF_38415_sliced_0_210', 'TOF_38415_sliced_210_420', 'TOF_38415_sliced_420_610', 'TOF_processed']
 </pre></div>
 </div>
 <div class="admonition seealso">
@@ -1972,7 +1976,7 @@ In Mantid this is done using <a class="reference internal" href="../interfaces/f
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/ReflectometryISISLoadAndProcess.py">ReflectometryISISLoadAndProcess.py</a></p>
+<p>Python: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/ReflectometryISISLoadAndProcess.py">ReflectometryISISLoadAndProcess.py</a></p>
 </section>
 </section>
 

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Logger &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>Logger &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../../../../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/python/mantid/kernel/Logger';</script>
@@ -374,6 +374,7 @@
 <li class="toctree-l4"><a class="reference internal" href="StringTimeSeriesProperty.html">StringTimeSeriesProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="TimeSeriesProperty.html">TimeSeriesProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="TimeSeriesPropertyStatistics.html">TimeSeriesPropertyStatistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="UInt32ArrayProperty.html">UInt32ArrayProperty</a></li>
 <li class="toctree-l4"><a class="reference internal" href="UIntPropertyWithValue.html">UIntPropertyWithValue</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ULongLongPropertyWithValue.html">ULongLongPropertyWithValue</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ULongPropertyWithValue.html">ULongPropertyWithValue</a></li>
@@ -556,6 +557,7 @@
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../plots/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mantid.plots</span></code></a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mantid.utils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../utils/logging.html">log_to_python</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../utils/reflectometry.html">Reflectometry Utilities</a></li>
 </ul>
 </details></li>
@@ -653,6 +655,38 @@ To get a named <code class="docutils literal notranslate"><span class="pre">Logg
 </div>
 <p>will generate the text <code class="docutils literal notranslate"><span class="pre">this</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">test</span></code> in the logging console and <code class="docutils literal notranslate"><span class="pre">mine-[Notice]</span> <span class="pre">this</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">test</span></code> in the terminal.
 This assumes you are using the default settings.</p>
+<section id="logging-priorities">
+<span id="mantid-kernel-logger-priorities"></span><h2>Logging priorities<a class="headerlink" href="#logging-priorities" title="Link to this heading">#</a></h2>
+<p>Each message is logged with a priority. A message is only shown if its priority is at or above the logging
+level set for the logger and channel (see the logging section of <a class="reference internal" href="../../../../concepts/PropertiesFile.html#properties-file"><span class="std std-ref">Properties File</span></a>).
+The table lists the priorities from highest to lowest, together with the Python
+<a class="reference external" href="https://docs.python.org/3/library/logging.html">logging</a> level they map to when messages are forwarded
+to Python with <a class="reference internal" href="../utils/logging.html#mantid-utils-logging"><span class="std std-ref">log_to_python</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mantid priority</p></th>
+<th class="head"><p>Python level</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fatal</span></code>, <code class="docutils literal notranslate"><span class="pre">critical</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CRITICAL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ERROR</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">warning</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WARNING</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notice</span></code>, <code class="docutils literal notranslate"><span class="pre">information</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">INFO</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">debug</span></code>, <code class="docutils literal notranslate"><span class="pre">trace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <dl class="py class">
 <dt class="sig sig-object py" id="mantid.kernel.Logger">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mantid.kernel.</span></span><span class="sig-name descname"><span class="pre">Logger</span></span><a class="headerlink" href="#mantid.kernel.Logger" title="Link to this definition">#</a></dt>
@@ -755,6 +789,7 @@ This assumes you are using the default settings.</p>
 </dd></dl>
 
 </section>
+</section>
 
 
                 </article>
@@ -803,23 +838,26 @@ This assumes you are using the default settings.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger"><code class="docutils literal notranslate"><span class="pre">Logger</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.accumulate"><code class="docutils literal notranslate"><span class="pre">Logger.accumulate()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.debug"><code class="docutils literal notranslate"><span class="pre">Logger.debug()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.error"><code class="docutils literal notranslate"><span class="pre">Logger.error()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.fatal"><code class="docutils literal notranslate"><span class="pre">Logger.fatal()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flush"><code class="docutils literal notranslate"><span class="pre">Logger.flush()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushDebug"><code class="docutils literal notranslate"><span class="pre">Logger.flushDebug()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushError"><code class="docutils literal notranslate"><span class="pre">Logger.flushError()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushFatal"><code class="docutils literal notranslate"><span class="pre">Logger.flushFatal()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushInformation"><code class="docutils literal notranslate"><span class="pre">Logger.flushInformation()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushNotice"><code class="docutils literal notranslate"><span class="pre">Logger.flushNotice()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushWarning"><code class="docutils literal notranslate"><span class="pre">Logger.flushWarning()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.get"><code class="docutils literal notranslate"><span class="pre">Logger.get()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.information"><code class="docutils literal notranslate"><span class="pre">Logger.information()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.notice"><code class="docutils literal notranslate"><span class="pre">Logger.notice()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.purge"><code class="docutils literal notranslate"><span class="pre">Logger.purge()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.warning"><code class="docutils literal notranslate"><span class="pre">Logger.warning()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging-priorities">Logging priorities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger"><code class="docutils literal notranslate"><span class="pre">Logger</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.accumulate"><code class="docutils literal notranslate"><span class="pre">Logger.accumulate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.debug"><code class="docutils literal notranslate"><span class="pre">Logger.debug()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.error"><code class="docutils literal notranslate"><span class="pre">Logger.error()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.fatal"><code class="docutils literal notranslate"><span class="pre">Logger.fatal()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flush"><code class="docutils literal notranslate"><span class="pre">Logger.flush()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushDebug"><code class="docutils literal notranslate"><span class="pre">Logger.flushDebug()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushError"><code class="docutils literal notranslate"><span class="pre">Logger.flushError()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushFatal"><code class="docutils literal notranslate"><span class="pre">Logger.flushFatal()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushInformation"><code class="docutils literal notranslate"><span class="pre">Logger.flushInformation()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushNotice"><code class="docutils literal notranslate"><span class="pre">Logger.flushNotice()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.flushWarning"><code class="docutils literal notranslate"><span class="pre">Logger.flushWarning()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.get"><code class="docutils literal notranslate"><span class="pre">Logger.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.information"><code class="docutils literal notranslate"><span class="pre">Logger.information()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.notice"><code class="docutils literal notranslate"><span class="pre">Logger.notice()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.purge"><code class="docutils literal notranslate"><span class="pre">Logger.purge()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mantid.kernel.Logger.warning"><code class="docutils literal notranslate"><span class="pre">Logger.warning()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

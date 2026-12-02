@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GroupDetectors v2 &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>GroupDetectors v2 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms/GroupDetectors-v2';</script>
@@ -1217,6 +1217,7 @@
 <li class="toctree-l1"><a class="reference internal" href="SaveNexus-v1.html">SaveNexus v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusESS-v1.html">SaveNexusESS v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusGeometry-v1.html">SaveNexusGeometry v1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SaveNexusMuon-v1.html">SaveNexusMuon v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusPD-v1.html">SaveNexusPD v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveNexusProcessed-v1.html">SaveNexusProcessed v1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SaveOpenGenieAscii-v1.html">SaveOpenGenieAscii v1</a></li>
@@ -1729,7 +1730,7 @@ Number of grouped detectors is 60
 <p><strong>Example 2: specifying spectrum numbers</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a workspace filled with a constant value = 0.3</span>
 <span class="n">ws</span><span class="o">=</span><span class="n">CreateSampleWorkspace</span><span class="p">()</span>
-<span class="c1"># Group detectots using a list of spectrum numbers</span>
+<span class="c1"># Group detectors using a list of spectrum numbers</span>
 <span class="n">grouped</span> <span class="o">=</span> <span class="n">GroupDetectors</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span><span class="n">SpectraList</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span>
 
 <span class="c1"># Check the result</span>
@@ -1753,10 +1754,10 @@ Number of grouped detectors is 3
 Detector IDs: set(100,102,104)
 </pre></div>
 </div>
-<p><strong>Example 3: specifying detctor IDs</strong></p>
+<p><strong>Example 3: specifying detector IDs</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a workspace filled with a constant value = 0.3</span>
 <span class="n">ws</span><span class="o">=</span><span class="n">CreateSampleWorkspace</span><span class="p">()</span>
-<span class="c1"># Group detectots using a list of detctor IDs</span>
+<span class="c1"># Group detectors using a list of detector IDs</span>
 <span class="n">grouped</span> <span class="o">=</span> <span class="n">GroupDetectors</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span><span class="n">DetectorList</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="mi">102</span><span class="p">,</span><span class="mi">104</span><span class="p">])</span>
 
 <span class="c1"># Check the result</span>
@@ -1783,7 +1784,7 @@ Detector IDs: set(100,102,104)
 <p><strong>Example 4: specifying workspace indices</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a workspace filled with a constant value = 0.3</span>
 <span class="n">ws</span><span class="o">=</span><span class="n">CreateSampleWorkspace</span><span class="p">()</span>
-<span class="c1"># Group detectots using a list of workspace indices</span>
+<span class="c1"># Group detectors using a list of workspace indices</span>
 <span class="n">grouped</span> <span class="o">=</span> <span class="n">GroupDetectors</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span><span class="n">WorkspaceIndexList</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">])</span>
 
 <span class="c1"># Check the result</span>
@@ -1996,8 +1997,8 @@ spectrum 4 (sum of spectra 9-10): [19. 19. 19. 19. 19. 19. 19. 19. 19. 19.]
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/DataHandling/inc/MantidDataHandling/GroupDetectors2.h">GroupDetectors2.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/493092c9f4c4a273ee5b57b51a2b02489c80ec01/Framework/DataHandling/src/GroupDetectors2.cpp">GroupDetectors2.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/DataHandling/inc/MantidDataHandling/GroupDetectors2.h">GroupDetectors2.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/DataHandling/src/GroupDetectors2.cpp">GroupDetectors2.cpp</a></p>
 </section>
 </section>
 

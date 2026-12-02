@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>How To Define Geometric Shape &#8212; MantidProject 7.0.20261109.1636 documentation</title>
+    <title>How To Define Geometric Shape &#8212; MantidProject 7.0.20261201.1815 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=3bb721a6"></script>
+    <script src="../_static/documentation_options.js?v=a671a05e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/HowToDefineGeometricShape';</script>
@@ -351,6 +351,7 @@
 <li class="toctree-l1"><a class="reference internal" href="ProjectRecovery.html">Project Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PropertiesFile.html">Properties File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PythonNotebook.html">Access Mantid in Python and Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PythonTypeInformation.html">Python editor type information</a></li>
 <li class="toctree-l1"><a class="reference internal" href="RAWFile.html">RAW File</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Ragged_Workspace.html">Ragged Workspace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SANS2DSampleIDF.html">IDF ISIS SANS2D annotated</a></li>
@@ -762,8 +763,10 @@ all possible 3D rotations for all shapes.</em></p>
 <code class="docutils literal notranslate"><span class="pre">rotate</span></code> or <code class="docutils literal notranslate"><span class="pre">rotate-all</span></code> tags respectively.
 The shapes that can be rotated are: <a class="reference internal" href="#sphere">Sphere</a>, <a class="reference internal" href="#cylinder">Cylinder (finite height)</a>,
 <a class="reference internal" href="#hollow-cylinder">Hollow Cylinder (finite height)</a>, <a class="reference internal" href="#infinite-cylinder">Infinite Cylinder</a>,
-<a class="reference internal" href="#slice-of-cylinder-ring">Slice of Cylinder Ring</a>, <a class="reference internal" href="#infinite-plane">Infinite Plane</a>, <a class="reference internal" href="#cuboid">Cuboid</a>, <a class="reference internal" href="#hexahedron">Hexahedron</a> and <a class="reference internal" href="#tapered-guide">Tapered Guide</a>.</p>
-<p>Use the <code class="docutils literal notranslate"><span class="pre">rotate</span></code> tag to rotate a shape <strong>individually around its centre</strong> (or centre-of-bottom-base).
+<a class="reference internal" href="#slice-of-cylinder-ring">Slice of Cylinder Ring</a>, <a class="reference internal" href="#infinite-plane">Infinite Plane</a>, <a class="reference internal" href="#cuboid">Cuboid</a>, <a class="reference internal" href="#hexahedron">Hexahedron</a>, <a class="reference internal" href="#tapered-guide">Tapered Guide</a>, <a class="reference internal" href="#cone">Cone</a> and <a class="reference internal" href="#infinite-cone">Infinite Cone</a>.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">rotate</span></code> tag to rotate a shape <strong>individually around its centre</strong>: the middle of a cylinder’s axis, or the
+tip of a cone.
+A cuboid given by its four corner points cannot take a <code class="docutils literal notranslate"><span class="pre">rotate</span></code> tag: write the corners already rotated instead.
 The shape is rotated by an angle in degrees around the x,y and z axes in that order. To rotate a
 cuboid 90° clockwise around x and 45° anti-clockwise around y:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cuboid</span><span class="w"> </span><span class="na">id=</span><span class="s">"stick"</span><span class="nt">&gt;</span>
@@ -795,7 +798,7 @@ sphere on the end of a cylinder (by 90° clockwise around x and 45° anti-clockw
 <span class="nt">&lt;rotate-all</span><span class="w"> </span><span class="na">x=</span><span class="s">"90"</span><span class="w"> </span><span class="na">y=</span><span class="s">"-45"</span><span class="w"> </span><span class="na">z=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
-<p>All these rotatable shapes (expect for <a class="reference internal" href="#infinite-plane">Infinite Plane</a> and <a class="reference internal" href="#infinite-cylinder">Infinite Cylinder</a>) can be plotted to check
+<p>All these rotatable shapes (except for <a class="reference internal" href="#infinite-plane">Infinite Plane</a>, <a class="reference internal" href="#infinite-cylinder">Infinite Cylinder</a> and <a class="reference internal" href="#infinite-cone">Infinite Cone</a>) can be plotted to check
 your shape definition is correct. For more details see <a class="reference internal" href="../plotting/MeshPlotHelp.html#mesh-plots"><span class="std std-ref">3D Mesh Plots for Sample Shapes</span></a>.</p>
 <p>Shapes will be automatically rotated, if a rotation is set using <a class="reference internal" href="../algorithms/SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>.
 This goniometer rotation is about the origin and can work alongside manual rotation tags.
@@ -842,7 +845,9 @@ tend to not display properly.</p>
 </pre></div>
 </div>
 <p>Note for the best effect this bounding box should be enclosing the shape
-as tight as possible.</p>
+as tight as possible.
+A custom bounding box is used as written: <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate-all</span></code> and the goniometer do not turn it,
+so it must enclose the rotated shape.</p>
 <p><strong>Category</strong>: <a class="reference external" href="../api/python/mantid/api/categories/Concepts.html">Concepts</a></p>
 </section>
 </section>

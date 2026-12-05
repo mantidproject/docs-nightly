@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>MayersSampleCorrection v1 &#8212; MantidProject 7.0.20261201.1815 documentation</title>
+    <title>MayersSampleCorrection v1 &#8212; MantidProject 7.0.20261204.2006 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a671a05e"></script>
+    <script src="../_static/documentation_options.js?v=759f2c25"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1477,7 +1477,13 @@
 <td><p>10</p></td>
 <td><p>Controls the number of simulations, each containing MSEvents, performed. The final MS correction is computed as the average over the runs. Only applicablewhere MultipleScattering=True.</p></td>
 </tr>
-<tr class="row-even"><td><p>OutputWorkspace</p></td>
+<tr class="row-even"><td><p>MSCorrectionMode</p></td>
+<td><p>Input</p></td>
+<td><p>string</p></td>
+<td><p>(1-b)</p></td>
+<td><p>Switch between forms of the correction factor used in multiple scattering correction. Only applicable where MultipleScattering=True. Allowed values: [‘(1-b)’, ‘(1-b)/rns’, ‘(1-b/rns)’]</p></td>
+</tr>
+<tr class="row-odd"><td><p>OutputWorkspace</p></td>
 <td><p>Output</p></td>
 <td><p><a class="reference internal" href="../api/python/mantid/api/MatrixWorkspace.html#mantid.api.MatrixWorkspace" title="mantid.api.MatrixWorkspace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatrixWorkspace</span></code></a></p></td>
 <td><p><em>Mandatory</em></p></td>
@@ -1529,6 +1535,13 @@ y_{out} &amp;= y_{in} * corrfact \\
 e_{out} &amp;= y_{out} * e_{in} / y_{in}
 \end{aligned}\end{split}\]</div>
 <p>The above procedure is repeated separately for each spectrum in the workspace.</p>
+<p>Mantid has used several different expressions to scale the multiple scattering correction factor:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((1.0 - \beta) / rns\)</span> - before Mantid 3.14</p></li>
+<li><p><span class="math notranslate nohighlight">\((1.0 - (\beta / rns))\)</span> - Mantid 3.14 to 6.5</p></li>
+<li><p><span class="math notranslate nohighlight">\((1.0 - \beta)\)</span> - Mantid 6.6 onwards</p></li>
+</ul>
+<p>The MSCorrectionMode parameter can be used to select which expression to use.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
@@ -1574,8 +1587,8 @@ Corrected signal: ...
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/inc/MantidAlgorithms/SampleCorrections/MayersSampleCorrection.h">MayersSampleCorrection.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/995f74da9d6437dec8640dc821e548c284a53fb2/Framework/Algorithms/src/SampleCorrections/MayersSampleCorrection.cpp">MayersSampleCorrection.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/383fe9a75974d273b5a56c3141f64b528a26b1e5/Framework/Algorithms/inc/MantidAlgorithms/SampleCorrections/MayersSampleCorrection.h">MayersSampleCorrection.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/383fe9a75974d273b5a56c3141f64b528a26b1e5/Framework/Algorithms/src/SampleCorrections/MayersSampleCorrection.cpp">MayersSampleCorrection.cpp</a></p>
 </section>
 </section>
 

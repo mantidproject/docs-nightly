@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Mantid Workbench Changes &#8212; MantidProject 7.0.20261201.1815 documentation</title>
+    <title>Mantid Workbench Changes &#8212; MantidProject 7.0.20261204.2006 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=a671a05e"></script>
+    <script src="../../_static/documentation_options.js?v=759f2c25"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release/v7.1.0/mantidworkbench';</script>
@@ -306,7 +306,6 @@
 <li class="toctree-l2"><a class="reference internal" href="sans.html">SANS Changes</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../v7.0.1/index.html">Mantid 7.0.1 Release Notes</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../v7.0.0/index.html">Mantid 7.0.0 Release Notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../v7.0.0/diffraction.html">Diffraction Changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../v7.0.0/direct_geometry.html">Direct Geometry Changes</a></li>
@@ -872,10 +871,12 @@
 <li><p>Fixed the UI elements for Mac users while <a class="reference internal" href="../../tutorials/mantid_basic_course/fitting_data/01_fitting_models_to_data.html#fitting-models-to-data"><span class="std std-ref">fitting models to data</span></a> using the <a class="reference internal" href="../../fitting/fitfunctions/UserFunction.html#func-userfunction"><span class="std std-ref">UserFunction</span></a> and <a class="reference internal" href="../../fitting/fitfunctions/TabulatedFunction.html#func-tabulatedfunction"><span class="std std-ref">TabulatedFunction</span></a>.</p></li>
 <li><p>In the <a class="reference internal" href="../../workbench/scriptwindow.html#workbenchscriptwindow"><span class="std std-ref">Python script editor</span></a> limit the progress marker updates to a maximum of 20 redraws per second to prevent workbench becoming unresponsive during script running.</p></li>
 <li><p>Revert back to the default Python interpreters default thread switch interval (5ms), this improves the user interface responsiveness during running tasks.</p></li>
+<li><p>Algorithm dialogs now keep a hidden workspace (one whose name starts with <code class="docutils literal notranslate"><span class="pre">__</span></code>) selected when a workspace input is preset to it and <code class="docutils literal notranslate"><span class="pre">Show</span> <span class="pre">Invisible</span> <span class="pre">Workspaces</span></code> is off in the <a class="reference internal" href="../../workbench/settings.html#generalsettings"><span class="std std-ref">General settings</span></a>. Previously the dialog silently switched to the first workspace in the list, so the algorithm could run on the wrong data.</p></li>
 <li><p>Opening a saved project now reopens superplots, bin plots, 3D surface and wireframe plots and <a class="reference internal" href="../../workbench/sliceviewer.html#sliceviewer"><span class="std std-ref">Sliceviewer</span></a> windows. These windows open with their default settings rather than the settings they had when the project was saved.</p></li>
 <li><p>Saving a project with <code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">Altered</span> <span class="pre">Workspaces</span> <span class="pre">Only</span></code> selected no longer gives an error or removes open plots from the plots list.</p></li>
 <li><p>Saving a project no longer fails when an open plot of a workspace was created with numpy array arguments, such as <code class="docutils literal notranslate"><span class="pre">levels=np.linspace(0,</span> <span class="pre">10,</span> <span class="pre">5)</span></code> for a contour plot. A plot that cannot be saved is now skipped with a warning, rather than preventing the whole project from being saved.</p></li>
 <li><p>Grouping workspaces are now saved when saving a project, instead of being skipped with the warning “Grouping Workspaces not supported by SaveNexusProcessed”.</p></li>
+<li><p>Workbench no longer copies its settings to a separate cache location when the home area is on an NFS file system. This workaround is not needed with the newer version of Qt.</p></li>
 <li><p>The release notes in the navigation sidebar of the documentation are now listed newest first, matching the order on the <a class="reference internal" href="../index.html#release-notes"><span class="std std-ref">release notes</span></a> page.</p></li>
 <li><p>On Linux, cursors not matching the desktop cursor theme (such as the pointing hand shown when hovering over a plot marker) are now using the correct system path.</p></li>
 </ul>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Framework Changes &#8212; MantidProject 7.0.20261206.1436 documentation</title>
+    <title>Framework Changes &#8212; MantidProject 7.0.20261208.1633 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=562d7d41" />
@@ -35,12 +35,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=6544281e" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=16551897"></script>
+    <script src="../../_static/documentation_options.js?v=79a9d413"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release/v7.1.0/framework';</script>
@@ -875,9 +875,12 @@
 <li><p><a class="reference internal" href="../../algorithms/CopyInstrumentParameters-v1.html#algm-copyinstrumentparameters"><span class="std std-ref">CopyInstrumentParameters</span></a> no longer fails when the input workspace has masked detectors and its instrument differs from that of the output workspace. The masking is now copied along with the other parameters.</p></li>
 <li><p><a class="reference internal" href="../../algorithms/ClearInstrumentParameters-v1.html#algm-clearinstrumentparameters"><span class="std std-ref">ClearInstrumentParameters v1</span></a> now reports an error for workspaces with a detector scan, instead of silently discarding the scan and leaving the workspace in an inconsistent state.</p></li>
 <li><p><a class="reference internal" href="../../algorithms/LoadParameterFile-v1.html#algm-loadparameterfile"><span class="std std-ref">LoadParameterFile v1</span></a> now adds parameters whose values come from sample logs to the given workspace only. Previously they were also applied to every other workspace with the same instrument, including workspaces loaded later in the session, the next time their instrument parameters were refreshed from their logs.</p></li>
+<li><p>In <a class="reference internal" href="../../algorithms/VesuvioCalculateMS-v1.html#algm-vesuviocalculatems"><span class="std std-ref">VesuvioCalculateMS v1</span></a>, when the sample is oriented by a goniometer, for example with <a class="reference internal" href="../../algorithms/SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>, the simulation now uses the sample in its rotated position. Previously the goniometer rotation was ignored unless <a class="reference internal" href="../../algorithms/CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a> had rotated the shape itself.</p></li>
 <li><p>In MPI builds, importing Mantid no longer starts MPI. It is now started on first run of <a class="reference internal" href="../../algorithms/BroadcastWorkspace-v1.html#algm-broadcastworkspace"><span class="std std-ref">BroadcastWorkspace v1</span></a> or <a class="reference internal" href="../../algorithms/GatherWorkspaces-v1.html#algm-gatherworkspaces"><span class="std std-ref">GatherWorkspaces v1</span></a> if it was not already initialized (e.g. <code class="docutils literal notranslate"><span class="pre">mpi4py</span></code> was imported first). Mantid leaves it to be shut down by whoever started it.</p></li>
 <li><p>On Windows, algorithms that split their work into tasks, such as <a class="reference internal" href="../../algorithms/LoadEventNexus-v1.html#algm-loadeventnexus"><span class="std std-ref">LoadEventNexus v1</span></a>, now respect the <code class="docutils literal notranslate"><span class="pre">MultiThreaded.MaxCores</span></code> setting rather than always using every core.</p></li>
 <li><p>Mantid now keeps asynchronously started algorithms, including live-data monitoring algorithms, active during startup so they can be cancelled safely if Mantid shuts down immediately.</p></li>
+<li><p><a class="reference internal" href="../../algorithms/ExtractSpectra-v1.html#algm-extractspectra"><span class="std std-ref">ExtractSpectra</span></a> now decides whether to crop in X with common or ragged bins based on the spectra being extracted, rather than on the whole input workspace. Extracting spectra that share bin boundaries from a ragged workspace now crops the X axis instead of keeping the full range and setting data outside <code class="docutils literal notranslate"><span class="pre">XMin</span></code>/<code class="docutils literal notranslate"><span class="pre">XMax</span></code> to zero. This also affects algorithms that use it internally, such as <a class="reference internal" href="../../algorithms/CropWorkspace-v1.html#algm-cropworkspace"><span class="std std-ref">CropWorkspace</span></a>; for example, <a class="reference internal" href="../../algorithms/GetEi-v2.html#algm-getei"><span class="std std-ref">GetEi</span></a> can return slightly different peak times for monitors with ragged binning, because its background estimate now only uses the cropped window.</p></li>
+<li><p><a class="reference internal" href="../../algorithms/ExtractSpectra-v1.html#algm-extractspectra"><span class="std std-ref">ExtractSpectra</span></a> no longer fails when <code class="docutils literal notranslate"><span class="pre">XMin</span></code> and <code class="docutils literal notranslate"><span class="pre">XMax</span></code> both lie within the first bin, and now keeps the correct bin when <code class="docutils literal notranslate"><span class="pre">XMin</span></code> is exactly on a bin boundary and <code class="docutils literal notranslate"><span class="pre">XMax</span></code> is inside that bin.</p></li>
 <li><p><a class="reference internal" href="../../algorithms/CatalogDownloadDataFiles-v1.html#algm-catalogdownloaddatafiles"><span class="std std-ref">CatalogDownloadDataFiles</span></a> now raises an error when <code class="docutils literal notranslate"><span class="pre">FileIds</span></code> and <code class="docutils literal notranslate"><span class="pre">FileNames</span></code> have different lengths. Previously, passing fewer names than IDs could crash or give corrupted file names.</p></li>
 <li><p>Memory used by workspaces is now freed sooner after they are deleted or the workspace list is cleared, for example with <code class="docutils literal notranslate"><span class="pre">mtd.clear()</span></code>. Previously, finished algorithms kept hold of the workspaces they had used until another algorithm was started, so the memory could stay in use for the rest of the session. This also applies to algorithms run on workspace groups.</p></li>
 <li><p>In <a class="reference internal" href="../../algorithms/MonteCarloAbsorption-v1.html#algm-montecarloabsorption"><span class="std std-ref">MonteCarloAbsorption v1</span></a>, <a class="reference internal" href="../../algorithms/DiscusMultipleScatteringCorrection-v1.html#algm-discusmultiplescatteringcorrection"><span class="std std-ref">DiscusMultipleScatteringCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/MultipleScatteringCorrection-v1.html#algm-multiplescatteringcorrection"><span class="std std-ref">MultipleScatteringCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/XrayAbsorptionCorrection-v1.html#algm-xrayabsorptioncorrection"><span class="std std-ref">XrayAbsorptionCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/AbsorptionCorrection-v1.html#algm-absorptioncorrection"><span class="std std-ref">AbsorptionCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/CuboidGaugeVolumeAbsorption-v1.html#algm-cuboidgaugevolumeabsorption"><span class="std std-ref">CuboidGaugeVolumeAbsorption v1</span></a>, <a class="reference internal" href="../../algorithms/CylinderAbsorption-v1.html#algm-cylinderabsorption"><span class="std std-ref">CylinderAbsorption v1</span></a> when no cylinder dimensions are given, and <a class="reference internal" href="../../algorithms/AddAbsorptionWeightedPathLengths-v1.html#algm-addabsorptionweightedpathlengths"><span class="std std-ref">AddAbsorptionWeightedPathLengths v1</span></a>, when the sample is oriented by a goniometer, for example with <a class="reference internal" href="../../algorithms/SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>, the correction now uses the sample in its rotated position. Previously the goniometer rotation was ignored and the sample corrected as though unrotated, so rerun corrections on such workspaces. Results are unchanged for a workspace with no goniometer rotation, or whose sample shape was rotated by <a class="reference internal" href="../../algorithms/CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a> in this version or later. A sample in a container or sample environment is still used as defined, with a warning, because the environment is not currently rotated by the goniometer. So <a class="reference internal" href="../../algorithms/PaalmanPingsAbsorptionCorrection-v1.html#algm-paalmanpingsabsorptioncorrection"><span class="std std-ref">PaalmanPingsAbsorptionCorrection v1</span></a>, which always has a container, is unchanged, as is <a class="reference internal" href="../../algorithms/MayersSampleCorrection-v1.html#algm-mayerssamplecorrection"><span class="std std-ref">MayersSampleCorrection v1</span></a>.</p></li>
@@ -891,6 +894,18 @@
 </section>
 <section id="deprecated">
 <h3>Deprecated<a class="headerlink" href="#deprecated" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The following algorithms have been deprecated and have no direct replacement:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">BASISCrystalDiffraction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LiquidsReflectometryReduction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LRAutoReduction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LRDirectBeamSort</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LRPrimaryFraction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LRReductionWithReference</span></code></p></li>
+</ul>
+</li>
+</ul>
 </section>
 <section id="removed">
 <h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
@@ -960,9 +975,10 @@ As a result, the <code class="docutils literal notranslate"><span class="pre">In
 <h3>New features<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="../../api/python/mantid/geometry/ComponentInfo.html#mantid.geometry.ComponentInfo" title="mantid.geometry.ComponentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentInfo</span></code></a> in Python has new methods <code class="docutils literal notranslate"><span class="pre">pixelGridXSize</span></code> and <code class="docutils literal notranslate"><span class="pre">pixelGridYSize</span></code> for finding the physical size (in m) if a grid or rectangular detector.</p></li>
-<li><p>Workspaces now provide <code class="docutils literal notranslate"><span class="pre">getLabFrameSampleShape</span></code>, returning the sample shape as it sits in the lab frame, rotated by whatever part of the workspace’s goniometer rotation the shape does not already carry. The workspace’s own sample is left unchanged. A flat-plate shape offers no way to express a rotation, so it is taken to be defined in the frame it is meant to be used in and returned unchanged with a warning. A CSG shape rotated with <a class="reference internal" href="../../algorithms/RotateSampleShape-v1.html#algm-rotatesampleshape"><span class="std std-ref">RotateSampleShape v1</span></a> and saved by an earlier version cannot be told apart from one already in the lab frame, so <code class="docutils literal notranslate"><span class="pre">getLabFrameSampleShape</span></code> replaces that rotation with the workspace’s goniometer rotation rather than adding to it.</p></li>
+<li><p>Workspaces now provide <code class="docutils literal notranslate"><span class="pre">getLabFrameSampleShape</span></code>, returning the sample shape as it sits in the lab frame, rotated by whatever part of the workspace’s goniometer rotation the shape does not already carry. The workspace’s own sample is left unchanged. A sample in a container or sample environment is returned as defined, with a warning, because the environment is not currently rotated by the goniometer. A flat-plate shape offers no way to express a rotation, so it is taken to be defined in the frame it is meant to be used in and returned unchanged with a warning. A CSG shape rotated with <a class="reference internal" href="../../algorithms/RotateSampleShape-v1.html#algm-rotatesampleshape"><span class="std std-ref">RotateSampleShape v1</span></a> and saved by an earlier version cannot be told apart from one already in the lab frame, so <code class="docutils literal notranslate"><span class="pre">getLabFrameSampleShape</span></code> replaces that rotation with the workspace’s goniometer rotation rather than adding to it.</p></li>
 <li><p>Sample shapes now expose <code class="docutils literal notranslate"><span class="pre">getAppliedRotation</span></code>, the goniometer rotation baked into the shape. This says which frame the shape is in, not every rotation it has ever had: rotations that re-express the shape within its own frame - the <code class="docutils literal notranslate"><span class="pre">XDegrees</span></code> properties of <a class="reference internal" href="../../algorithms/LoadSampleShape-v1.html#algm-loadsampleshape"><span class="std std-ref">LoadSampleShape v1</span></a>, <code class="docutils literal notranslate"><span class="pre">rotate-all</span></code> tags and <a class="reference internal" href="../../algorithms/RotateSampleShape-v1.html#algm-rotatesampleshape"><span class="std std-ref">RotateSampleShape v1</span></a> - are excluded, so the identity means the shape is in its own frame however much its definition has been rotated within that frame.</p></li>
 <li><p><a class="reference internal" href="../../api/python/mantid/api/IMDHistoWorkspace.html#mantid.api.IMDHistoWorkspace" title="mantid.api.IMDHistoWorkspace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IMDHistoWorkspace</span></code></a> methods <code class="docutils literal notranslate"><span class="pre">setSignalArray</span></code>, <code class="docutils literal notranslate"><span class="pre">setErrorSquaredArray</span></code> and <code class="docutils literal notranslate"><span class="pre">setNumEventsArray</span></code> are now much faster for large arrays: setting the 160 million bins of a WAND scan takes 0.16 s instead of 19 s.</p></li>
+<li><p>Workspaces now provide <code class="docutils literal notranslate"><span class="pre">getLabFrameSample</span></code>, returning a copy of the <a class="reference internal" href="../../api/python/mantid/api/Sample.html#mantid.api.Sample" title="mantid.api.Sample"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sample</span></code></a> whose shape is the one <code class="docutils literal notranslate"><span class="pre">getLabFrameSampleShape</span></code> gives, so code that takes a whole sample can use it where the goniometer puts it. The environment, lattice and material are copied unchanged, and the workspace’s own sample is left as it is.</p></li>
 <li><p>Added documentation for <a class="reference internal" href="../../api/python/mantid/utils/logging.html#mantid-utils-logging"><span class="std std-ref">log_to_python</span></a>, which forwards Mantid’s log messages to Python’s <code class="docutils literal notranslate"><span class="pre">logging</span></code> framework.</p></li>
 <li><p><a class="reference internal" href="../../api/python/mantid/geometry/ComponentInfo.html#mantid.geometry.ComponentInfo" title="mantid.geometry.ComponentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentInfo</span></code></a> has new methods <code class="docutils literal notranslate"><span class="pre">getPositionParameter</span></code>, <code class="docutils literal notranslate"><span class="pre">getRotationParameter</span></code>, <code class="docutils literal notranslate"><span class="pre">getParameterAsString</span></code>, <code class="docutils literal notranslate"><span class="pre">getParameterVisible</span></code>, <code class="docutils literal notranslate"><span class="pre">getParamDescription</span></code>, <code class="docutils literal notranslate"><span class="pre">getParamShortDescription</span></code>, <code class="docutils literal notranslate"><span class="pre">getDescription</span></code>, <code class="docutils literal notranslate"><span class="pre">getShortDescription</span></code> and <code class="docutils literal notranslate"><span class="pre">setDescription</span></code>.
 They give the same results as the methods of the same name on instrument components, so they can be used in their place. See <a class="reference internal" href="../../concepts/InstrumentAccessLayers.html#instrumentaccesslayers"><span class="std std-ref">Instrument Access via SpectrumInfo, DetectorInfo, ComponentInfo</span></a>.</p></li>
@@ -1000,8 +1016,10 @@ on detector objects, so they can be used in their place.</p></li>
 <section id="id10">
 <h3>New features<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> conda package is no longer published. To build Mantid from source, set up the development environment with <a class="reference external" href="https://pixi.sh">pixi</a> as described in the <a class="reference external" href="https://developer.mantidproject.org/GettingStarted/GettingStarted.html">developer documentation</a>.</p></li>
 <li><p>Migrated to Qt 6.12 from Qt 6.11, resulting in leaner build and deployment environments with fewer unused dependencies.</p></li>
 <li><p>Moved to c++23 from c++20”</p></li>
+<li><p>Upgraded Python to 3.14. See the <a class="reference external" href="https://docs.python.org/3/whatsnew/3.14.html">Python 3.14 release notes</a> for more details.</p></li>
 </ul>
 </section>
 <section id="id11">
@@ -1118,8 +1136,8 @@ on detector objects, so they can be used in their place.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1152,7 +1170,7 @@ on detector objects, so they can be used in their place.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ISIS Powder Diffraction Scripts - PEARL Reference &#8212; MantidProject 7.0.20261210.2300 documentation</title>
+    <title>ISIS Powder Diffraction Scripts - PEARL Reference &#8212; MantidProject 7.0.20261211.1151 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=88cd867f"></script>
+    <script src="../_static/documentation_options.js?v=4b96d175"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'techniques/ISISPowder-Pearl-v1';</script>
@@ -1207,12 +1207,13 @@ determines the set of values used.</em></p>
 <p>Determines the spline coefficient to use after processing
 the vanadium in <a class="reference internal" href="#create-vanadium-pearl-isis-powder-diffraction-ref"><span class="std std-ref">create_vanadium</span></a>
 method. For more details see: <a class="reference internal" href="../algorithms/SplineBackground-v1.html#algm-splinebackground"><span class="std std-ref">SplineBackground</span></a>
-This value is lower on long-mode to deal with the increased noise.</p>
+This value is lower on long-mode to deal with the increased noise.
+Can be passed as a single number, or a list with a value for each bank</p>
 <p><em>Note that if this value is changed ‘create_vanadium’
 will need to be called again.</em></p>
 <p>On PEARL this is set to the following:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Long mode OFF:</span>
-  <span class="n">spline_coefficient</span><span class="p">:</span> <span class="mi">60</span>
+  <span class="n">spline_coefficient</span><span class="p">:</span> <span class="p">[</span><span class="mi">45</span><span class="p">]</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">+</span> <span class="p">[</span><span class="mi">50</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="p">[</span><span class="mi">20</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span>
 
 <span class="c1"># Long mode ON:</span>
   <span class="n">spline_coefficient</span><span class="p">:</span> <span class="mi">5</span>
@@ -1277,6 +1278,35 @@ correction values to apply when running
 directory.</p>
 <p>On PEARL this is set to the following:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vanadium_absorb_filename</span><span class="p">:</span> <span class="s2">"pearl_absorp_sphere_10mm_newinst2_long.nxs"</span>
+</pre></div>
+</div>
+</section>
+<section id="vanadium-strip-peak-fwhm">
+<span id="vanadium-strip-peak-fwhm-pearl-isis-powder-diffraction-ref"></span><h3>vanadium_strip_peak_fwhm<a class="headerlink" href="#vanadium-strip-peak-fwhm" title="Link to this heading">#</a></h3>
+<p>Set the full width half maximum used when calling <a class="reference internal" href="../algorithms/StripPeaks-v1.html#algm-strippeaks-v1"><span class="std std-ref">StripPeaks v1</span></a>. Can be passed as a single number, or a list with a value for each bank. E.g.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pearl_example</span><span class="o">.</span><span class="n">create_vanadium</span><span class="p">(</span> <span class="o">...</span><span class="p">,</span> <span class="n">vanadium_strip_peak_fwhm</span> <span class="o">=</span> <span class="mi">15</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<span class="c1"># or</span>
+<span class="n">pearl_example</span><span class="o">.</span><span class="n">create_vanadium</span><span class="p">(</span> <span class="o">...</span><span class="p">,</span> <span class="n">vanadium_strip_peak_fwhm</span> <span class="o">=</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>On PEARL this is set to the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vanadium_strip_peak_fwhm</span><span class="p">:</span> <span class="p">[</span><span class="mi">15</span><span class="p">]</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">+</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
+</pre></div>
+</div>
+</section>
+<section id="vanadium-strip-peak-tolerance">
+<span id="vanadium-strip-peak-tolerance-pearl-isis-powder-diffraction-ref"></span><h3>vanadium_strip_peak_tolerance<a class="headerlink" href="#vanadium-strip-peak-tolerance" title="Link to this heading">#</a></h3>
+<p>Set the tolerance used when calling <a class="reference internal" href="../algorithms/StripPeaks-v1.html#algm-strippeaks-v1"><span class="std std-ref">StripPeaks v1</span></a>. Can be passed as a single number, or a list with a value for each bank.</p>
+<p>On PEARL this is set to the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vanadium_strip_peak_tolerance</span><span class="p">:</span> <span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">+</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="vanadium-strip-peak-repeat">
+<span id="vanadium-strip-peak-repeat-pearl-isis-powder-diffraction-ref"></span><h3>vanadium_strip_peak_repeat<a class="headerlink" href="#vanadium-strip-peak-repeat" title="Link to this heading">#</a></h3>
+<p>Set the number of times to repeat <a class="reference internal" href="../algorithms/StripPeaks-v1.html#algm-strippeaks-v1"><span class="std std-ref">StripPeaks v1</span></a>. Can be passed as a single number, or a list with a value for each bank.</p>
+<p>On PEARL this is set to the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vanadium_strip_peak_repeat</span><span class="p">:</span> <span class="mi">1</span>
 </pre></div>
 </div>
 </section>
@@ -1455,6 +1485,9 @@ determines the set of values used.</em></p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tt70-grouping-filename">tt70_grouping_filename</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tt88-grouping-filename">tt88_grouping_filename</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vanadium-absorb-filename">vanadium_absorb_filename</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vanadium-strip-peak-fwhm">vanadium_strip_peak_fwhm</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vanadium-strip-peak-tolerance">vanadium_strip_peak_tolerance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vanadium-strip-peak-repeat">vanadium_strip_peak_repeat</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nxs-filename">nxs_filename</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gss-filename">gss_filename</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dat-files-directory">dat_files_directory</a></li>

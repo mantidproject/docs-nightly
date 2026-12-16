@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Instrument Access via SpectrumInfo, DetectorInfo, ComponentInfo &#8212; MantidProject 7.0.20261214.2145 documentation</title>
+    <title>Instrument Access via SpectrumInfo, DetectorInfo, ComponentInfo &#8212; MantidProject 7.0.20261215.1338 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6bb99389"></script>
+    <script src="../_static/documentation_options.js?v=be9f4da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/InstrumentAccessLayers';</script>
@@ -478,14 +478,14 @@
 <p><code class="docutils literal notranslate"><span class="pre">ParameterInfo</span></code> is the Instrument 2.0 home for an instrument’s <strong>named parameters</strong>, supplied by an IDF.
 These are used by calibration algorithms, such as <code class="docutils literal notranslate"><span class="pre">&quot;x-pixel-size&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;TubePressure&quot;</span></code>,
 and include fitting parameters like <code class="docutils literal notranslate"><span class="pre">IkedaCarpenterPV:Alpha0</span></code>.
-It is the replacement for the storage inside the legacy <code class="docutils literal notranslate"><span class="pre">ParameterMap</span></code>.</p>
-<p>While  <code class="docutils literal notranslate"><span class="pre">ParameterMap</span></code> is keyed by <code class="docutils literal notranslate"><span class="pre">ComponentID</span></code> (a pointer into the legacy instrument tree),
-the <code class="docutils literal notranslate"><span class="pre">ParameterInfo</span></code> is keyed by the same <strong>component index</strong> that <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> uses,
-and its recursive lookups walk <code class="docutils literal notranslate"><span class="pre">ComponentInfo::parent()</span></code> instead.
-The legacy tree is no longer needed to find a parameter.</p>
+It replaces the legacy <code class="docutils literal notranslate"><span class="pre">ParameterMap</span></code>, which has been removed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ParameterInfo</span></code> is keyed by the same <strong>component index</strong> that <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> uses,
+and its recursive lookups walk <code class="docutils literal notranslate"><span class="pre">ComponentInfo::parent()</span></code>.
+The legacy tree is not needed to find a parameter.</p>
 <p><code class="docutils literal notranslate"><span class="pre">ParameterInfo</span></code> is owned by <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code>, and in normal use you do not handle it directly.
 Parameter accessors on <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> are the public face of it.
-<code class="docutils literal notranslate"><span class="pre">ParameterMap</span></code> now delegates to <code class="docutils literal notranslate"><span class="pre">ParameterInfo</span></code> rather than keeping its own store..</p>
+A parametrized legacy component, such as one returned by <code class="docutils literal notranslate"><span class="pre">ExperimentInfo::getInstrument()</span></code>,
+reads its parameters from the same <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> by its component index.</p>
 <p>Two behaviours are worth knowing because they are inherited from the legacy semantics:</p>
 <ul class="simple">
 <li><p>Parameter names are matched <strong>case-insensitively</strong></p></li>
@@ -508,7 +508,7 @@ so it does not fit the index-based layers:</p>
 <li><p>the default view and view axis for the <a class="reference internal" href="../workbench/instrumentviewer.html#instrumentviewer"><span class="std std-ref">instrument viewer</span></a>, and</p></li>
 <li><p>for indirect geometry instruments, the separate physical instrument, if the definition has one.</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">ParameterMap::buildInstrumentMetadata</span></code> creates it from the legacy instrument when the instrument is set on a workspace,
+<p><code class="docutils literal notranslate"><span class="pre">Instrument::makeOwnedBeamline()</span></code> creates it from the legacy instrument when the instrument is set on a workspace,
 and <code class="docutils literal notranslate"><span class="pre">ExperimentInfo</span></code> shares ownership of it in the same way as the <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">DetectorInfo</span></code>.
 Copies of a workspace share the same <code class="docutils literal notranslate"><span class="pre">InstrumentMetadata</span></code> rather than rebuilding it.
 Use <code class="docutils literal notranslate"><span class="pre">ExperimentInfo::instrumentMetadata()</span></code> instead of the matching <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> methods:</p>
@@ -664,7 +664,7 @@ see the table in <a class="reference internal" href="#what-to-use-instead">What 
 <section id="named-parameters">
 <h4>Named parameters<a class="headerlink" href="#named-parameters" title="Link to this heading">#</a></h4>
 <p>Named parameters are reached through <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code>, by component index,
-rather than through a component pointer and a <code class="docutils literal notranslate"><span class="pre">ParameterMap</span></code>.
+rather than through a component pointer.
 The read accessors match the legacy <code class="docutils literal notranslate"><span class="pre">IComponent</span></code> ones exactly,
 including the “empty vector if absent” convention and the <code class="docutils literal notranslate"><span class="pre">recursive</span></code> flag that defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>,
 so migrating a call site is close to a rename once the index is in hand.</p>
@@ -702,7 +702,7 @@ so migrating a call site is close to a rename once the index is in hand.</p>
 </pre></div>
 </div>
 <p>Writing a parameter needs a non-const <code class="docutils literal notranslate"><span class="pre">ComponentInfo</span></code> from <code class="docutils literal notranslate"><span class="pre">ExperimentInfo::mutableComponentInfo()</span></code>,
-and replaces the corresponding <code class="docutils literal notranslate"><span class="pre">ParameterMap::addDouble()</span></code> and friends.</p>
+and replaces the <code class="docutils literal notranslate"><span class="pre">addDouble()</span></code> and friends of the removed <code class="docutils literal notranslate"><span class="pre">ParameterMap</span></code>.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">addDouble(componentIndex,</span> <span class="pre">name,</span> <span class="pre">value)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">addInt(componentIndex,</span> <span class="pre">name,</span> <span class="pre">value)</span></code></p></li>

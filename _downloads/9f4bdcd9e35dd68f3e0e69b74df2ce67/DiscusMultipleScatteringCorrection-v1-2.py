@@ -87,13 +87,13 @@ DiscusMultipleScatteringCorrection(InputWorkspace=ws, StructureFactorWorkspace=s
 for i in range(mtd['MuscatResults_Scatter_1'].getNumberHistograms()):
     y = np.flip(mtd['MuscatResults_Scatter_1'].y(i),0)
     e = np.flip(mtd['MuscatResults_Scatter_1'].e(i),0)
-    mtd['MuscatResults_Scatter_1'].setY(i,y.tolist())
-    mtd['MuscatResults_Scatter_1'].setE(i,e)
+    mtd['MuscatResults_Scatter_1'].setSharedY(i,y.tolist())
+    mtd['MuscatResults_Scatter_1'].setSharedE(i,e)
 for i in range(mtd['MuscatResults_Scatter_2'].getNumberHistograms()):
     y = np.flip(mtd['MuscatResults_Scatter_2'].y(i),0)
     e = np.flip(mtd['MuscatResults_Scatter_2'].e(i),0)
-    mtd['MuscatResults_Scatter_2'].setY(i,y.tolist())
-    mtd['MuscatResults_Scatter_2'].setE(i,e)
+    mtd['MuscatResults_Scatter_2'].setSharedY(i,y.tolist())
+    mtd['MuscatResults_Scatter_2'].setSharedE(i,e)
 
 plt.rcParams['figure.figsize'] = (5, 6)
 fig, ax = plt.subplots(subplot_kw={'projection':'mantid'})

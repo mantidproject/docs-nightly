@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Instrument Definition File &#8212; MantidProject 7.0.20261216.1805 documentation</title>
+    <title>Instrument Definition File &#8212; MantidProject 7.0.20261218.1713 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b8d4ab90"></script>
+    <script src="../_static/documentation_options.js?v=d1a6060c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1441,6 +1441,14 @@ eq=”1.863*sin(value*0.0174533)” the values in the log-file are
 automatically converted into the height of the detector from the
 horizontal plane in units of meters. Note pi/180=0.0174533 in
 “sin(value*0.0174533)” above is to transform degrees to radians.</p></li>
+<li><p><em>default</em> - the number to use in place of the log value when the log
+named by <em>id</em> is missing from the workspace. Any <em>eq</em> is still applied
+to it, so for example
+<code class="docutils literal notranslate"><span class="pre">&lt;logfile</span> <span class="pre">id=&quot;det_arc1&quot;</span> <span class="pre">eq=&quot;180.0+value&quot;</span> <span class="pre">default=&quot;-90.0&quot;/&gt;</span></code> gives 90
+when there is no <code class="docutils literal notranslate"><span class="pre">det_arc1</span></code> log. If <em>default</em> is not given and the log
+is missing, the parameter is not set: <em>eq</em> is not evaluated, and a
+position or rotation is left as it was before. Either way, a message is
+written to the log at information level.</p></li>
 </ul>
 <p>Another option for specifying a value for a parameter is to use the
 notation:</p>

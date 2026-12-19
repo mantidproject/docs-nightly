@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Instrument &#8212; MantidProject 7.0.20261216.1805 documentation</title>
+    <title>Instrument &#8212; MantidProject 7.0.20261218.1713 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=b8d4ab90"></script>
+    <script src="../../../../_static/documentation_options.js?v=d1a6060c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/python/mantid/geometry/Instrument';</script>
@@ -702,12 +702,11 @@ log-files</p></li>
 <span class="nb">print</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">getValidToDate</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">getValidFromDate</span><span class="p">())</span>
 <span class="c1"># Get the X,Y,Z position of the source and sample</span>
-<span class="n">source</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">getSource</span><span class="p">()</span>
-<span class="n">sample</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">getSample</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">getPos</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">getPos</span><span class="p">())</span>
+<span class="n">component_info</span> <span class="o">=</span> <span class="n">ws</span><span class="o">.</span><span class="n">componentInfo</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">component_info</span><span class="o">.</span><span class="n">sourcePosition</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">component_info</span><span class="o">.</span><span class="n">samplePosition</span><span class="p">())</span>
 <span class="c1"># Get the distance from the source to the sample</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">getDistance</span><span class="p">(</span><span class="n">source</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">component_info</span><span class="o">.</span><span class="n">l1</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>
@@ -717,9 +716,10 @@ log-files</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ws</span> <span class="o">=</span> <span class="n">CreateSampleWorkspace</span><span class="p">()</span>
 <span class="n">instrument</span> <span class="o">=</span> <span class="n">ws</span><span class="o">.</span><span class="n">getInstrument</span><span class="p">()</span>
 
-<span class="c1"># Get the source and sample</span>
-<span class="n">source</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">getSource</span><span class="p">()</span>
-<span class="n">sample</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">getSample</span><span class="p">()</span>
+<span class="c1"># Get the component indices of the source and sample</span>
+<span class="n">component_info</span> <span class="o">=</span> <span class="n">ws</span><span class="o">.</span><span class="n">componentInfo</span><span class="p">()</span>
+<span class="n">source_index</span> <span class="o">=</span> <span class="n">component_info</span><span class="o">.</span><span class="n">source</span><span class="p">()</span>
+<span class="n">sample_index</span> <span class="o">=</span> <span class="n">component_info</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>
 
 <span class="c1"># You can get a component by name</span>
 <span class="n">bank1</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">getComponentByName</span><span class="p">(</span><span class="s2">"bank1"</span><span class="p">)</span>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>CreateEPP v1 &#8212; MantidProject 7.0.20261216.1805 documentation</title>
+    <title>CreateEPP v1 &#8212; MantidProject 7.0.20261218.1713 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b8d4ab90"></script>
+    <script src="../_static/documentation_options.js?v=d1a6060c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>window.MathJax = {"tex": {"macros": {"AA": "\\unicode{x212B}"}}, "startup": {"polyfillHasOwn": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
@@ -1496,7 +1496,7 @@
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
 <p><strong>Example - CreateEPP</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mantid.kernel</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeltaEModeType</span><span class="p">,</span> <span class="n">UnitConversion</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mantid.kernel</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeltaEModeType</span><span class="p">,</span> <span class="n">UnitConversion</span><span class="p">,</span> <span class="n">UnitParametersMap</span><span class="p">,</span> <span class="n">UnitParams</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
 <span class="n">CreateSampleWorkspace</span><span class="p">(</span>
@@ -1520,7 +1520,11 @@
 <span class="n">L1</span> <span class="o">=</span> <span class="n">spectrum_info</span><span class="o">.</span><span class="n">l1</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">getNumberHistograms</span><span class="p">()):</span>
     <span class="n">L2</span> <span class="o">=</span> <span class="n">spectrum_info</span><span class="o">.</span><span class="n">l2</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-    <span class="n">tof</span> <span class="o">=</span> <span class="n">UnitConversion</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s1">'Energy'</span><span class="p">,</span> <span class="s1">'TOF'</span><span class="p">,</span> <span class="n">Ei</span><span class="p">,</span> <span class="n">L1</span><span class="p">,</span> <span class="n">L2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">DeltaEModeType</span><span class="o">.</span><span class="n">Direct</span><span class="p">,</span> <span class="n">Ei</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">UnitParametersMap</span><span class="p">()</span>
+    <span class="n">params</span><span class="p">[</span><span class="n">UnitParams</span><span class="o">.</span><span class="n">l2</span><span class="p">]</span> <span class="o">=</span> <span class="n">L2</span>
+    <span class="n">params</span><span class="p">[</span><span class="n">UnitParams</span><span class="o">.</span><span class="n">twoTheta</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">params</span><span class="p">[</span><span class="n">UnitParams</span><span class="o">.</span><span class="n">efixed</span><span class="p">]</span> <span class="o">=</span> <span class="n">Ei</span>
+    <span class="n">tof</span> <span class="o">=</span> <span class="n">UnitConversion</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s1">'Energy'</span><span class="p">,</span> <span class="s1">'TOF'</span><span class="p">,</span> <span class="n">Ei</span><span class="p">,</span> <span class="n">L1</span><span class="p">,</span> <span class="n">DeltaEModeType</span><span class="o">.</span><span class="n">Direct</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
     <span class="n">ys</span> <span class="o">=</span><span class="n">ws</span><span class="o">.</span><span class="n">mutableY</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
     <span class="n">ys</span> <span class="o">+=</span> <span class="n">peak</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">tof</span><span class="p">)</span>
 <span class="c1"># The 'Ei' sample log shall hold the incident energy.</span>
@@ -1545,8 +1549,8 @@ FindEPP gives ....
 </section>
 <section id="source">
 <h2>Source<a class="headerlink" href="#source" title="Link to this heading">#</a></h2>
-<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/5990d3b821a5b18f89df7d9705cd895ba5d36abf/Framework/Algorithms/inc/MantidAlgorithms/CreateEPP.h">CreateEPP.h</a></p>
-<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/5990d3b821a5b18f89df7d9705cd895ba5d36abf/Framework/Algorithms/src/CreateEPP.cpp">CreateEPP.cpp</a></p>
+<p>C++ header: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/5ec6aadd7806086cab07990edaff152fdd60a812/Framework/Algorithms/inc/MantidAlgorithms/CreateEPP.h">CreateEPP.h</a></p>
+<p>C++ source: <a class="reference external" href="https://github.com/mantidproject/mantid/blob/5ec6aadd7806086cab07990edaff152fdd60a812/Framework/Algorithms/src/CreateEPP.cpp">CreateEPP.cpp</a></p>
 </section>
 </section>
 

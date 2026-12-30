@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Framework Changes &#8212; MantidProject 7.0.20261218.1713 documentation</title>
+    <title>Framework Changes &#8212; MantidProject 7.0.20261229.1639 documentation</title>
   
   
   
@@ -25,22 +25,22 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../_static/styles/theme.css?digest=b2045a2756e7bc63a112" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=b2045a2756e7bc63a112" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=562d7d41" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=6544281e" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=b2045a2756e7bc63a112"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=b2045a2756e7bc63a112">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=b2045a2756e7bc63a112">
 
-    <script src="../../_static/documentation_options.js?v=d1a6060c"></script>
+    <script src="../../_static/documentation_options.js?v=76720c69"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release/v7.1.0/framework';</script>
@@ -67,7 +67,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
@@ -82,7 +83,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -150,10 +151,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -189,10 +190,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -888,6 +889,10 @@
 <li><p>In <a class="reference internal" href="../../algorithms/CropWorkspaceForMDNorm-v1.html#algm-cropworkspaceformdnorm"><span class="std std-ref">CropWorkspaceForMDNorm v1</span></a>, the maximum limit is correctly accounted for if the algorithm is called multiple times.</p></li>
 <li><p><a class="reference internal" href="../../algorithms/CatalogDownloadDataFiles-v1.html#algm-catalogdownloaddatafiles"><span class="std std-ref">CatalogDownloadDataFiles</span></a> now raises an error when <code class="docutils literal notranslate"><span class="pre">FileIds</span></code> and <code class="docutils literal notranslate"><span class="pre">FileNames</span></code> have different lengths. Previously, passing fewer names than IDs could crash or give corrupted file names.</p></li>
 <li><p>Memory used by workspaces is now freed sooner after they are deleted or the workspace list is cleared, for example with <code class="docutils literal notranslate"><span class="pre">mtd.clear()</span></code>. Previously, finished algorithms kept hold of the workspaces they had used until another algorithm was started, so the memory could stay in use for the rest of the session. This also applies to algorithms run on workspace groups.</p></li>
+<li><p><a class="reference internal" href="../../algorithms/FilterBadPulses-v1.html#algm-filterbadpulses"><span class="std std-ref">FilterBadPulses v1</span></a> now filters the events in place when <code class="docutils literal notranslate"><span class="pre">OutputWorkspace</span></code> is the same as <code class="docutils literal notranslate"><span class="pre">InputWorkspace</span></code>. Previously a second copy of the events was created, which doubled the memory needed for large event workspaces.</p></li>
+<li><p><a class="reference internal" href="../../algorithms/FilterByLogValue-v1.html#algm-filterbylogvalue"><span class="std std-ref">FilterByLogValue v1</span></a> run in place, with <code class="docutils literal notranslate"><span class="pre">OutputWorkspace</span></code> the same as <code class="docutils literal notranslate"><span class="pre">InputWorkspace</span></code>, now gives the same time ROI and sample logs as when it writes to a new workspace.</p></li>
+<li><p><a class="reference internal" href="../../algorithms/LoadEventNexus-v1.html#algm-loadeventnexus"><span class="std std-ref">LoadEventNexus v1</span></a> now trims the time-series sample logs of runs with a <code class="docutils literal notranslate"><span class="pre">pause</span></code> log to the intervals that are not paused, as described in <a class="reference internal" href="../../algorithms/FilterByLogValue-v1.html#algm-filterbylogvalue"><span class="std std-ref">FilterByLogValue v1</span></a>.</p></li>
+<li><p><a class="reference internal" href="../../algorithms/MRFilterCrossSections-v1.html#algm-mrfiltercrosssections"><span class="std std-ref">MRFilterCrossSections v1</span></a> results can differ by a few events for runs with a <code class="docutils literal notranslate"><span class="pre">pause</span></code> log, because the trimmed sample logs change the time boundaries of the cross sections.</p></li>
 <li><p>In <a class="reference internal" href="../../algorithms/MonteCarloAbsorption-v1.html#algm-montecarloabsorption"><span class="std std-ref">MonteCarloAbsorption v1</span></a>, <a class="reference internal" href="../../algorithms/DiscusMultipleScatteringCorrection-v1.html#algm-discusmultiplescatteringcorrection"><span class="std std-ref">DiscusMultipleScatteringCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/MultipleScatteringCorrection-v1.html#algm-multiplescatteringcorrection"><span class="std std-ref">MultipleScatteringCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/XrayAbsorptionCorrection-v1.html#algm-xrayabsorptioncorrection"><span class="std std-ref">XrayAbsorptionCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/AbsorptionCorrection-v1.html#algm-absorptioncorrection"><span class="std std-ref">AbsorptionCorrection v1</span></a>, <a class="reference internal" href="../../algorithms/CuboidGaugeVolumeAbsorption-v1.html#algm-cuboidgaugevolumeabsorption"><span class="std std-ref">CuboidGaugeVolumeAbsorption v1</span></a>, <a class="reference internal" href="../../algorithms/CylinderAbsorption-v1.html#algm-cylinderabsorption"><span class="std std-ref">CylinderAbsorption v1</span></a> when no cylinder dimensions are given, and <a class="reference internal" href="../../algorithms/AddAbsorptionWeightedPathLengths-v1.html#algm-addabsorptionweightedpathlengths"><span class="std std-ref">AddAbsorptionWeightedPathLengths v1</span></a>, when the sample is oriented by a goniometer, for example with <a class="reference internal" href="../../algorithms/SetGoniometer-v1.html#algm-setgoniometer"><span class="std std-ref">SetGoniometer v1</span></a>, the correction now uses the sample in its rotated position. Previously the goniometer rotation was ignored and the sample corrected as though unrotated, so rerun corrections on such workspaces. Results are unchanged for a workspace with no goniometer rotation, or whose sample shape was rotated by <a class="reference internal" href="../../algorithms/CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a> in this version or later. A sample in a container or sample environment is still used as defined, with a warning, because the environment is not currently rotated by the goniometer. So <a class="reference internal" href="../../algorithms/PaalmanPingsAbsorptionCorrection-v1.html#algm-paalmanpingsabsorptioncorrection"><span class="std std-ref">PaalmanPingsAbsorptionCorrection v1</span></a>, which always has a container, is unchanged, as is <a class="reference internal" href="../../algorithms/MayersSampleCorrection-v1.html#algm-mayerssamplecorrection"><span class="std std-ref">MayersSampleCorrection v1</span></a>.</p></li>
 <li><p>In the corrections above, a workspace saved by Mantid 7.0 or earlier can have its sample turned twice, if its shape is a mesh loaded or copied with <a class="reference internal" href="../../algorithms/LoadSampleShape-v1.html#algm-loadsampleshape"><span class="std std-ref">LoadSampleShape v1</span></a> or <a class="reference internal" href="../../algorithms/CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a> while a goniometer rotation was set, or lose the rotation from <a class="reference internal" href="../../algorithms/RotateSampleShape-v1.html#algm-rotatesampleshape"><span class="std std-ref">RotateSampleShape v1</span></a>. These files do not record how far the shape was already turned. Set the sample shape again with <a class="reference internal" href="../../algorithms/SetSample-v1.html#algm-setsample"><span class="std std-ref">SetSample v1</span></a> or <a class="reference internal" href="../../algorithms/LoadSampleShape-v1.html#algm-loadsampleshape"><span class="std std-ref">LoadSampleShape v1</span></a> before rerunning corrections on such workspaces.</p></li>
 <li><p>In <a class="reference internal" href="../../algorithms/EstimateScatteringVolumeCentreOfMass-v1.html#algm-estimatescatteringvolumecentreofmass"><span class="std std-ref">EstimateScatteringVolumeCentreOfMass v1</span></a>, when the sample shape was rotated by <a class="reference internal" href="../../algorithms/CopySample-v1.html#algm-copysample"><span class="std std-ref">CopySample v1</span></a> onto a workspace with a goniometer rotation, the shape is no longer rotated a second time. Previously the centre of mass could be several millimetres out, so rerun any that matter.</p></li>
@@ -1032,6 +1037,10 @@ on detector objects, so they can be used in their place.</p></li>
 <h3>New features<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> conda package is no longer published. To build Mantid from source, set up the development environment with <a class="reference external" href="https://pixi.sh">pixi</a> as described in the <a class="reference external" href="https://developer.mantidproject.org/GettingStarted/GettingStarted.html">developer documentation</a>.</p></li>
+<li><p>Updated NumPy from version 2.1 to version 2.5. See the release notes for <a class="reference external" href="https://numpy.org/doc/stable/release/2.2.0-notes.html">version 2.2</a>, <a class="reference external" href="https://numpy.org/doc/stable/release/2.3.0-notes.html">version 2.3</a>, <a class="reference external" href="https://numpy.org/doc/stable/release/2.4.0-notes.html">version 2.4</a> and <a class="reference external" href="https://numpy.org/doc/stable/release/2.5.0-notes.html">version 2.5</a>.
+Some scripts may need changes: for example, <code class="docutils literal notranslate"><span class="pre">numpy.linalg.eig</span></code> now always returns complex values. Use <code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigh</span></code> for real symmetric matrices to get real values.</p></li>
+<li><p>Updated SciPy from version 1.16 to version 1.18. See the release notes for <a class="reference external" href="https://docs.scipy.org/doc/scipy/release/1.17.0-notes.html">version 1.17</a> and <a class="reference external" href="https://docs.scipy.org/doc/scipy/release/1.18.0-notes.html">version 1.18</a>.</p></li>
+<li><p>Updated Matplotlib from version 3.10 to version 3.11. See the <a class="reference external" href="https://matplotlib.org/stable/release/prev_whats_new/whats_new_3.11.0.html">version 3.11 release notes</a>.</p></li>
 <li><p>Migrated to Qt 6.12 from Qt 6.11, resulting in leaner build and deployment environments with fewer unused dependencies.</p></li>
 <li><p>Moved to c++23 from c++20”</p></li>
 <li><p>Upgraded Python to 3.14. See the <a class="reference external" href="https://docs.python.org/3/whatsnew/3.14.html">Python 3.14 release notes</a> for more details.</p></li>
@@ -1150,9 +1159,9 @@ on detector objects, so they can be used in their place.</p></li>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=b2045a2756e7bc63a112"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=b2045a2756e7bc63a112"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1185,7 +1194,7 @@ on detector objects, so they can be used in their place.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>
